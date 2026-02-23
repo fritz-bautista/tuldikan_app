@@ -1,0 +1,782 @@
+[
+  {
+    "word": "ABOT",
+    "tuldik": "ábot",
+    "meaning": "Pagtatagpo o pagtama sa anumang paraan.",
+    "example": "Iniábot ni Toto ang tinapay sa pulubi."
+  },
+  {
+    "word": "ABOT",
+    "tuldik": "abót",
+    "meaning": "Pagkuha o paghipo sa pamamagitan ng dukwang.",
+    "example": "Hindi abót ng kamay ni Bong ang bombilya ng kanilang ilaw."
+  },
+  {
+    "word": "AKO",
+    "tuldik": "akò",
+    "meaning": "Pagganap sa anumang gawain o tungkulin ng iba.",
+    "example": "Ang pag-akò ni Rey sa gawaing bahay ay nagpagaan sa kalooban ng kanyang ina."
+  },
+  {
+    "word": "AKO",
+    "tuldik": "akó",
+    "meaning": "Panghalip panao na isáhan, nása unang panauhan at kaukulang palagyo.",
+    "example": "Akó ang nakakita ng pitaka sa daan."
+  },
+  {
+    "word": "BABA",
+    "tuldik": "babà",
+    "meaning": "Bahagi ng mukha na nása gawing ilalim ng bibig.",
+    "example": "Ang babà ni Luis ay hugis mangga."
+  },
+  {
+    "word": "BABA",
+    "tuldik": "babà",
+    "meaning": "Kakulangan ng taas.",
+    "example": "Higit na mababà ang timbang ni Jen ngayon kumpara noong isang taon."
+  },
+  {
+    "word": "BABA",
+    "tuldik": "babâ",
+    "meaning": "Pagkilos na mula sa itaas pailalim.",
+    "example": "Pagbabâ ni Lim mula sa ikalawang palapag ay bumungad sa kanya ang tambak na mga basura."
+  },
+  {
+    "word": "BAGA",
+    "tuldik": "bága",
+    "meaning": "Pamumula ng mainit na gátong o uling ngunit hindi nag-aapoy; kinalabasan ng kamamatay na apoy.",
+    "example": "Handa na ang bágang gagamitin pang-ihaw sa isda ni Bernard."
+  },
+  {
+    "word": "BAGA",
+    "tuldik": "bagà",
+    "meaning": "Pares ng organ sa isang tao o hayop na ginagamit sa paghinga.",
+    "example": "Malusog ang bagà ng mga nasa probinsiya dahil sa malinis na hangin dito."
+  },
+  {
+    "word": "BAKA",
+    "tuldik": "báka",
+    "meaning": "Malaki at maamong hayop (Bos taurus) na inaalagaan, may apat na paa, medyo baluktot ang mga sungay na mas maikli kaysa kalabaw; mapusyaw na tsokolate ang kulay at minsan ay may batik na putî; katulong ng tao sa pagbungkal ng lupa at sa paghila ng mabibigat na bagay; napagkukunan ng gatas ang babaeng uri.",
+    "example": "Ang mga báka ni Mang Boy ay sagana sa gatas."
+  },
+  {
+    "word": "BAKA",
+    "tuldik": "bakâ",
+    "meaning": "Salitáng nagpapakita ng kawalang-katiyakan sa pahayag.",
+    "example": "Bakâ umulan mamaya kayâ magdala ka ng payong."
+  },
+  {
+    "word": "BALAT",
+    "tuldik": "bálat",
+    "meaning": "Marka sa katawan mula pa sa pagkapanganak.",
+    "example": "Ang bálat ni Jen sa kanyang braso malaki at itim ang kulay."
+  },
+  {
+    "word": "BALAT",
+    "tuldik": "balát",
+    "meaning": "Materyal na bumabalot sa anumang entidad na may laman (may búhay man o wala).",
+    "example": "Ang balát ni Nicole ay likás na makinis."
+  },
+  {
+    "word": "BANDA",
+    "tuldik": "bánda",
+    "meaning": "Pangkat ng mga manunugtog.",
+    "example": "Ang Parokya ni Edgar ay sikát na bánda sa Pilipinas."
+  },
+  {
+    "word": "BANDA",
+    "tuldik": "bandá",
+    "meaning": "Dáko",
+    "example": "Bandá roon nakita ni Rodolfo ang mga labí ng kanyang alagang pusa."
+  },
+  {
+    "word": "BANGKO",
+    "tuldik": "bángko",
+    "meaning": "Institusyong laan sa pag-iimpok ng salapi.",
+    "example": "Nagtungo si Nonoy sa bángko upang ilagak ang kanyang naipong salapi."
+  },
+  {
+    "word": "BANGKO",
+    "tuldik": "bangkô",
+    "meaning": "Upúang mahaba para sa tatlo o higit pang tao na karaniwang walang sandálan.",
+    "example": "Sa bangkô nagpahinga ang magkakaibigang sina Fernando, Diego, at Pedro."
+  },
+  {
+    "word": "BAON",
+    "tuldik": "báon",
+    "meaning": "Anumang bagay na dinadalá kapag patúngo sa ibang pook upang doon magamit (lalo na kung pera, pagkain, at damit).",
+    "example": "Ang báon ni Rona sa paaralan ay laging gulay."
+  },
+  {
+    "word": "BAON",
+    "tuldik": "baón",
+    "meaning": "Paglalagay ng anuman sa isang hukay at sakâ ay tatabunan ng lupa upang makubli.",
+    "example": "Ginamit ni Jera ang asarol upang ibaóng maigi ang mga buto ng kalabasa."
+  },
+  {
+    "word": "BASA",
+    "tuldik": "basá",
+    "meaning": "Nalagyan ng anumang likido o substance na lusaw.",
+    "example": "Ang mga dahon ng punò ay basáng-basá matapos ang malakas na ulan."
+  },
+  {
+    "word": "BASA",
+    "tuldik": "bása",
+    "meaning": "Pagkilála at pag-unawa sa kahulugan ng anumang nakasulat o nakalimbag na simbolo.",
+    "example": "Mahilig magbasá si Luna ng aklat."
+  },
+  {
+    "word": "BILANG",
+    "tuldik": "bílang",
+    "meaning": "Yunit na may takdang sagisag na ginagamit sa pagtukoy ng dami at súkat, paggawa ng mga kalkulasyon, at pagpapakita ng sunuran sa isang serye.",
+    "example": "Ang bílang ng mga mag-aaral na bumagsak sa kanyang asignatura ay sampu."
+  },
+  {
+    "word": "BILANG",
+    "tuldik": "biláng",
+    "meaning": "Alam kung ilan.",
+    "example": "Dalawang taon pa lang si Erol ay magaling na siyang magbilang."
+  },
+  {
+    "word": "BUHAY",
+    "tuldik": "búhay",
+    "meaning": "1. Buong kasaysayan ng isang tao.\n2. Panahong itinatagal ng anuman búhat sa pagsisimula nitó hanggang sa matapos.",
+    "example": "Ang búhay ng pamilya Rizal ay nakatalâ na sa kasaysayan."
+  },
+  {
+    "word": "BUHAY",
+    "tuldik": "buháy",
+    "meaning": "Kasalukuyang umaandar (kung sa anumang aparato o makina).",
+    "example": "Buháy na buháy ang katawan ni Danaya sa tuwing siya ay nag-eehersisyo."
+  },
+  {
+    "word": "BUKAS",
+    "tuldik": "búkas",
+    "meaning": "Sa araw na kasunod ng kasalukuyan.",
+    "example": "Búkas mamamasyal ang pamilya Alcala sa parke."
+  },
+  {
+    "word": "BUKAS",
+    "tuldik": "bukás",
+    "meaning": "Hindi sarado o Walang Takip.",
+    "example": "Ang latang nakabukás ay nakasusugat kung hindi itatapon nang maayos."
+  },
+  {
+    "word": "BUKO",
+    "tuldik": "búko",
+    "meaning": "Bunga ng niyog na hindi pa matigas ang lamán.",
+    "example": "Ang búko ay masarap na pampawi sa uhaw."
+  },
+  {
+    "word": "BUKO",
+    "tuldik": "bukó",
+    "meaning": "Pagbubunyag sa anumang gawain ng kapuwa na tinatangka nitóng ilihim.",
+    "example": "Nabukó ang lihim ni Flor na siya ay mahirap lamang."
+  },
+  {
+    "word": "BUNOT",
+    "tuldik": "búnot",
+    "meaning": "Paghila sa isang bagay na nakabaón upang tanggalin (lalo na kung ngipin, halaman, pakò, atbp.)",
+    "example": "Buwan-buwan nagbubúnot ng ligáw na damo ang lola ni Delia sa kanilang bakuran."
+  },
+  {
+    "word": "BUNOT",
+    "tuldik": "bunót",
+    "meaning": "Makapal na balát ng niyog na karaniwang ginagamit bílang panlinis at pampakintab ng sahig dahil sa tekstura.",
+    "example": "Bunót ang laging ginagamit na pampakintab sa sahig ni Aling Nita."
+  },
+  {
+    "word": "BUROL",
+    "tuldik": "búrol",
+    "meaning": "Paglalagay sa bangkay ng táong kamamatay lámang sa isang pook (kadalasang sa bahay o sa punerarya) upang mamasdan ng mga nakikiramay bago ang araw ng paglilibing.",
+    "example": "Ang búrol ng kanyang lola ay nagsimula na sa kanilang bahay."
+  },
+  {
+    "word": "BUROL",
+    "tuldik": "buról",
+    "meaning": "Munting bundok.",
+    "example": "Ang Bohol ay may napakaraming buról."
+  },
+  {
+    "word": "BUTAS",
+    "tuldik": "bútas",
+    "meaning": "Bahagi ng Pananalita (Pangngalan) Puwang sa anuman na napaglulusutan ng mga bagay",
+    "example": "Nahirapan si Ana na ipasok ang sinulid sa bútas ng karayom."
+  },
+  {
+    "word": "BUTAS",
+    "tuldik": "butás",
+    "meaning": "Bahagi ng Pananalita (Pang-uri) May sirà na maaaring daanan ng mga bagay.",
+    "example": "Butás na ang medyas na ginagamit ni Ruben pampasok."
+  },
+  {
+    "word": "DAMA",
+    "tuldik": "dáma",
+    "meaning": "Larong Pilipino na nakahahawig sa chess at may layuning maubos ang mga piyon ng kalaban.",
+    "example": "Mahusay sa paglalaro ng ahedres at dáma si Pepe."
+  },
+  {
+    "word": "GABI",
+    "tuldik": "gábi",
+    "meaning": "Halamang-ugat (Colocasia esculenta) na naigugulay rin ang dahong malapad at hugis-puso.",
+    "example": "Ang gábi ay isa ring sangkap sa sinigang."
+  },
+  {
+    "word": "GABI",
+    "tuldik": "gabí",
+    "meaning": "Bahagi ng magdamag búhat sa paglubog ng araw hanggang bago sumapit ang hatinggabi.",
+    "example": "Ang baryo ay tahimik na tuwing gabí."
+  },
+  {
+    "word": "GALA",
+    "tuldik": "galà",
+    "meaning": "Paglilibot sa iba’t ibang pook sa maikling panahon.",
+    "example": "Gagalà sila Inday sa Maynila búkas."
+  },
+  {
+    "word": "GALA",
+    "tuldik": "galâ",
+    "meaning": "Mahilig maglibot o nakararating kung saan-saan.",
+    "example": "Mahilig maggalâ si kuya Kim sa iba’t ibang makasaysayang mga pook."
+  },
+  {
+    "word": "GALING",
+    "tuldik": "gáling",
+    "meaning": "Pinagmulan.",
+    "example": "Gáling si Ninay sa probinsiya káya hindi siya maalam sa lungsod."
+  },
+  {
+    "word": "GALING",
+    "tuldik": "galíng",
+    "meaning": "1. Pagbuti ng karamdaman o muling paglakas ng maysakit.\n2. Kahusayan sa isang gawain.",
+    "example": "Magalíng na mula sa sakit si Emman káya makapapasok na siya sa paaralan."
+  },
+  {
+    "word": "GALIT",
+    "tuldik": "gálit",
+    "meaning": "Bahagi ng Pananalita (Pangngalan) Matinding pagsamâ ng loob sa isang tao o pangyayari na nagdulot ng anumang hindi kanais-nais.",
+    "example": "Gálit na gálit ang guro sa kanyang mga mag-aaral nagkokopyahan sa pagsusulit."
+  },
+  {
+    "word": "GALIT",
+    "tuldik": "galít",
+    "meaning": "Bahagi ng Pananalita (Pang-uri) Masamâ ang loob dahil sa anumang natanggap o naranasang hindi kanais-nais.",
+    "example": "Galít ang naramdaman ng taong-bayan sa mga korap na politiko."
+  },
+  {
+    "word": "GUHIT",
+    "tuldik": "gúhit",
+    "meaning": "Linya.",
+    "example": "Ginamit ni Popoy ang ruler upang pantay ang kanyang mga gúhit."
+  },
+  {
+    "word": "GUHIT",
+    "tuldik": "guhít",
+    "meaning": "Isang uri ng sining.",
+    "example": "Magaling sa pagguhít si Danilo ng iba’t ibang mga tanawin."
+  },
+  {
+    "word": "GUTOM",
+    "tuldik": "gútom",
+    "meaning": "Bahagi ng Pananalita (Pangngalan) Pakiramdam ng pagnanais na kumain.",
+    "example": "Kinain ni Luz ang baon niyang tinapay dahil siya ay nagugutom na."
+  },
+  {
+    "word": "GUTOM",
+    "tuldik": "gutóm",
+    "meaning": "Bahagi ng Pananalita (Pang-uri) Walang lamán na pagkain ang tiyan o kulang pa sa pagkain.",
+    "example": "Gutóm na gutóm na ang mag-amang namamalimos maghápon sa kalye."
+  },
+  {
+    "word": "HAMON",
+    "tuldik": "hámon",
+    "meaning": "Anyaya sa pakikipaglaban o pakikipagtuos sa lakas o kakayahan sa anumang bagay.",
+    "example": "Ang malalang trapik ang araw-araw na hámon para sa mga komyuter."
+  },
+  {
+    "word": "HAMON",
+    "tuldik": "hamón",
+    "meaning": "Inasnan at inimbak na hità ng baboy para sa mga paghahanda o okasyon.",
+    "example": "Masarap na hamón ang pasalubong ni Boyet sa kanyang pamilya."
+  },
+  {
+    "word": "HAPON",
+    "tuldik": "hápon",
+    "meaning": "Oras mula sa tanghalì hanggang sa paglubog ng araw.",
+    "example": "Hápon na nang makauwi si Andoy galing paaralan."
+  },
+  {
+    "word": "HAPON",
+    "tuldik": "Hapón",
+    "meaning": "Katawagan sa tao na naninirahan sa Japan.",
+    "example": "Ang mga Hapón ang nanakop sa ating bayan."
+  },
+  {
+    "word": "HIRAP",
+    "tuldik": "hírap",
+    "meaning": "Bahagi ng Pananalita (Pangngalan) Bigat na nadarama ng sinumang gumagawa ng nakauubos-lakas, nakararanas ng kasawian, atbp.",
+    "example": "Hírap na hírap na sa buhay si Totoy nang mawalan ito ng trabaho."
+  },
+  {
+    "word": "HIRAP",
+    "tuldik": "hiráp",
+    "meaning": "Bahagi ng Pananalita (Pang-uri) Nabibigatan sa mga gawain; nagdurusa sa kalagayan.",
+    "example": "Hiráp sa pagsagot sa pagsusulit si Jose dahil hindi ito nag-aral."
+  },
+  {
+    "word": "HULI",
+    "tuldik": "húli",
+    "meaning": "Pagdakip sa isang tao o bagay.",
+    "example": "Marami ang nahúling isda ni Lando kahapon."
+  },
+  {
+    "word": "HULI",
+    "tuldik": "hulí",
+    "meaning": "Pagiging hulí sa pagdating, nangyayari, atbp. Hindi nakarating sa takdang oras.",
+    "example": "Laging nahuhulí sa klase si Robin dahil sa trapik."
+  },
+  {
+    "word": "KAPA",
+    "tuldik": "kápa",
+    "meaning": "Balabal na mahaba, malapad, at walang manggas na ikinakabit sa likod ng damit ng magsusuot gaya ng reyna, hari, o arsobispo.",
+    "example": "Ang kápa ni Superman ay kulay pula."
+  },
+  {
+    "word": "KAPA",
+    "tuldik": "kapâ",
+    "meaning": "Paghahanap gámit ang kamay sa anumang hindi nakikita dahil sa kalabuan ng mata o kadiliman ng lugar.",
+    "example": "Kapâ nang kapâ si Andrea sa kanyang bayong para hanapin ang ilaw na de-baterya."
+  },
+  {
+    "word": "KAYA",
+    "tuldik": "káya",
+    "meaning": "Súkat o katakdaan ng sariling lakas ng katawan ng pag-iisip o sa madaling salita ay KAKAYAHAN.",
+    "example": "Káya ni Aron sayawin ang iba’t ibang katutubong mga sayaw."
+  },
+  {
+    "word": "KAYA",
+    "tuldik": "kayâ",
+    "meaning": "Salitáng nagpapahiwatig ng kadahilanan.",
+    "example": "Napunit ang suot niyang sáya kayâ dali-dalli siyang nagpalit."
+  },
+  {
+    "word": "KITA",
+    "tuldik": "kíta",
+    "meaning": "Anumang hayag, litaw, o tanaw.",
+    "example": "Malayo pa lang ay kíta ni Abi ang kanyang lolang sa bakuran ng kanilang tahanan."
+  },
+  {
+    "word": "KITA",
+    "tuldik": "kíta",
+    "meaning": "Halagang ibinayad sa paghahanapbuhay. - Tubò sa ipinuhunan.",
+    "example": "Malaki ang kíta ng tindahan ni Aling Nora tuwing pasko."
+  },
+  {
+    "word": "KITA",
+    "tuldik": "kitá",
+    "meaning": "Bahagi ng Pananalita (Panghalip) Ikaw at akó; tayong dalawa.",
+    "example": "Kasama kitá sa hirap at ginhawa."
+  },
+  {
+    "word": "LABI",
+    "tuldik": "labì",
+    "meaning": "Bahagi ng bibig na nása dákong labas.",
+    "example": "Ang labì ni ni Anne Curtis ay pulang-pulang."
+  },
+  {
+    "word": "LABI",
+    "tuldik": "labí",
+    "meaning": "bangkáy; Maraming labí ang natagpuan matapos humagupit ang malakas na bagyo.",
+    "example": "Maraming labí ang natagpuan matapos humagupit ang malakas na bagyo."
+  },
+  {
+    "word": "LAMANG",
+    "tuldik": "lámang",
+    "meaning": "Tangì o wala nang iba pa.",
+    "example": "Si Manny lámang ang mayaman sa kanilang klase."
+  },
+  {
+    "word": "LAMANG",
+    "tuldik": "lamáng",
+    "meaning": "Kahigitán sa anumang bagay o paraan ng isa sa isa.",
+    "example": "Lamáng ng dalawang puntos ang Gilas Pilipinas kayâ sila ang nagwagi."
+  },
+  {
+    "word": "LIGAW",
+    "tuldik": "lígaw",
+    "meaning": "Paghahain ng kagustuhan na maging kasintahan ang isang tao sa pamamagitan ng pagbibigay ng regalo at iba pang katulad na benepisyo.",
+    "example": "Umakyat ng lígaw si Aljur sa bahay ni Amihan."
+  },
+  {
+    "word": "LIGAW",
+    "tuldik": "ligáw",
+    "meaning": "1. Pagkakamali sa tamang dapat gawin.\n2. Pagkawala sa tamang direksiyon o daan ng dapat puntahán.\n3. Tao, hayop, o bagay na napadpad mula sa kung saan.",
+    "example": "Naligáw sina Danica at Kristina sa paglilibot sa Intramuros."
+  },
+  {
+    "word": "LIKAS",
+    "tuldik": "líkas",
+    "meaning": "Pag-alis sa isang pook na mapanganib upang tumúngo sa pook na ligtas.",
+    "example": "Inilikas nang maaga ni Ramon ang kanyang pamilya dahil sa banta ng bagyo."
+  },
+  {
+    "word": "LIKAS",
+    "tuldik": "likás",
+    "meaning": "Nauukol sa katangiang umiral na mula sa kapanganakan.",
+    "example": "Likás na kayumanggi ang kulay ng balat ng mga Pilipino."
+  },
+  {
+    "word": "LUTO",
+    "tuldik": "lutò",
+    "meaning": "Paghahanda ng pagkain sa pamamagitan ng init (gaya ng paglalaga, paghuhurno, pag-iihaw, atbp.).",
+    "example": "Nilulutò pa lang ang ulam para sa hapunan."
+  },
+  {
+    "word": "LUTO",
+    "tuldik": "lutô",
+    "meaning": "Naihanda na ang pagkain sa pamamagitan ng init ng apoy.",
+    "example": "Lutô na ang paboritong sinigang ni Marites."
+  },
+  {
+    "word": "NASA",
+    "tuldik": "nása",
+    "meaning": "Nagpapahayag ng pook na kinaroroonan.",
+    "example": "Nása sa kabilang kanto ang bahay ni Crispin."
+  },
+  {
+    "word": "NASA",
+    "tuldik": "nasà",
+    "meaning": "Anumang masidhing pagkagusto ng sinuman, gaya sa mga seksuwal na bagay.",
+    "example": "Ang pagnanasà ni Angela na manalo sa patimpalak ay hindi na mangyayari."
+  },
+  {
+    "word": "PALA",
+    "tuldik": "pála",
+    "meaning": "Malaki at hugis-kutsarang pansalok ng lupa, buhangin, at iba pang buhagbag na materyal na karaniwang yarì sa makapal na yero o asero.",
+    "example": "Pála ang ginamit ni Kulas sa paghahalo ng semento at bungahin."
+  },
+  {
+    "word": "PALA",
+    "tuldik": "palá",
+    "meaning": "Katagang ginagamit para sa anumang hindi inaasahan, gúlat, o biglang pagkakatanto.",
+    "example": "Ito palá ang hinahanap kong damit."
+  },
+  {
+    "word": "PASA",
+    "tuldik": "pása",
+    "meaning": "Paglilipat o pag-aabot ng anuman sa kapwa.",
+    "example": "Ipása mo ang kahon nang pag-iingat sa akin."
+  },
+  {
+    "word": "PASA",
+    "tuldik": "pasâ",
+    "meaning": "Bahagi ng balát na nangingitim-ngitim dahil sa pagkabugbog.",
+    "example": "Nagkaroon ng pasâ sa braso si Blen nang mahulog siya sa hadgan."
+  },
+  {
+    "word": "PASA",
+    "tuldik": "pasá",
+    "meaning": "Magtagumpay sa isang pagsusulit, kurso, pagsubok, o iba pang katulad.",
+    "example": "Labis ang galak ni Rosa nang siya ay nakapasá sa pagsusulit."
+  },
+  {
+    "word": "PASO",
+    "tuldik": "pasô",
+    "meaning": "Taníman ng halaman na yarì sa luwad, porselana, atbp.",
+    "example": "Ang bakanteng pasô sa bakuran ay tinaniman ng bulaklak ni Ella."
+  },
+  {
+    "word": "PASO",
+    "tuldik": "pasò",
+    "meaning": "Pinsala sa balát na bunga ng pagkakadait sa anumang napakainit.",
+    "example": "Ang pasò sa kamay ni Mutya ay dulot ng kumukulong mantika."
+  },
+  {
+    "word": "PASO",
+    "tuldik": "pasó",
+    "meaning": "Lumampas na sa takdang panahon kung kailan may bisa o maaaring gamítin.",
+    "example": "Ang lisensiya niya sa pagmamaneho ay pasó na."
+  },
+  {
+    "word": "PITO",
+    "tuldik": "píto",
+    "meaning": "Kasangkapang hinihipan upang tumunog at makatawag ng pansin.",
+    "example": "Ang píto ay tumunog na, hudyat na ang laro ay magsisimula na."
+  },
+  {
+    "word": "PITO",
+    "tuldik": "pitó",
+    "meaning": "Pamilang (7) sa pagitan ng anim at walo.",
+    "example": "Pitó lamang ang mag-aaral na nakapasâ sa pagsusulit ng guro."
+  },
+  {
+    "word": "PUNO",
+    "tuldik": "punò",
+    "meaning": "Punongkahoy o ang katawan nitó. - Táong may nakatataas na posisyon o siyang namamahala sa isang gawain.",
+    "example": "Ang mga punò ay nakatutulong sa pagpapabuti ng ating kalikasan."
+  },
+  {
+    "word": "PUNO",
+    "tuldik": "punô",
+    "meaning": "Sagad na ang laman ng sisidlan (lalo kung hanggang sa bunganga).",
+    "example": "Punô na ang timbang pampaligo ni Rosa."
+  },
+  {
+    "word": "PUSOD",
+    "tuldik": "púsod",
+    "meaning": "Bahagi ng Pananalita (Pangngalan) Pagkahiwalay ng isang bahagi na karugtong ng anuman (gaya ng maaaring gawin sa sanga ng punò).",
+    "example": "Ang púsod ni Andres ay may sugat."
+  },
+  {
+    "word": "PUSOD",
+    "tuldik": "pusód",
+    "meaning": "Buhok na tinipong pabilog at itinali sa tuktok o likod ng ulo.",
+    "example": "Malinis tingnan ang itsura ni Berna sa tuwing nakapusód ang buhok nito."
+  },
+  {
+    "word": "PUTOL",
+    "tuldik": "pútol",
+    "meaning": "Bahagi ng Pananalita (Pangngalan) Pagkahiwalay ng isang bahagi na karugtong ng anuman (gaya ng maaaring gawin sa sanga ng punò).",
+    "example": "Napútol ang malaking sanga ng isang punò dahil sa malakas na hangin."
+  },
+  {
+    "word": "PUTOL",
+    "tuldik": "putól",
+    "meaning": "Bahagi ng Pananalita (Pang-uri) Hindi na buo o natanggal ang karugtong (gaya sa bahagi ng katawan).",
+    "example": "Matiyagang naghahanapbúhay pa rin si Mang Tomas kahit na putól ang isang binti niya."
+  },
+  {
+    "word": "SAKA",
+    "tuldik": "sáka",
+    "meaning": "Paglilinang ng bukid, pagtatanim o paghahalaman (gaya ng mga palay, mais, atbp.)",
+    "example": "Magdidilim na nang matapos sa pagsasáka si Mang Isko."
+  },
+  {
+    "word": "SAKA",
+    "tuldik": "sakâ",
+    "meaning": "Nangangahulugang at o pati. Ibang pagkakataon; ipagpaliban muna.",
+    "example": "Si Bernardo ay bumili ng tsitseriya saka ng isang malamig na palamig."
+  },
+  {
+    "word": "SAKAY",
+    "tuldik": "sákay",
+    "meaning": "Isang paanyaya na sumakay sa isang sasakyang pang transportasyon.",
+    "example": "Sákay na! Sákay na! Ang laging hiyaw ng mga barker ng dyip."
+  },
+  {
+    "word": "SAKAY",
+    "tuldik": "sakáy",
+    "meaning": "Tao o anumang bagay na nakalulan sa trak, tren, kalesa, kariton, atbp.",
+    "example": "Siksikan ang mga sakáy ng dyip sa patungo sa palengke."
+  },
+  {
+    "word": "SALA",
+    "tuldik": "sála",
+    "meaning": "Anumang gawa na labag sa batas o tuntúnin ng isang samahán, relihiyon, o bansa.",
+    "example": "Malaki ang kanyang pagkakasála sa batas kayâ siya nakulong."
+  },
+  {
+    "word": "SALA",
+    "tuldik": "salá",
+    "meaning": "Pagpaparaan ng tubig o iba pang kauri nitó sa anumang masinsing bagay upang maalis ang dumi o iba pang kaholong ibig ihiwalay.",
+    "example": "Ang inuming tubig ay mainam na dumaan sa proseso ng pagsasalá."
+  },
+  {
+    "word": "SAMA",
+    "tuldik": "sáma",
+    "meaning": "Pakikilahok sa anumang kilusan o gawain.",
+    "example": "Sáma-sámang nagbayanihan ang mga Pilipino sa mga biktima ng lindol."
+  },
+  {
+    "word": "SAMA",
+    "tuldik": "Samâ",
+    "meaning": "Anumang hindi kanais-nais o hindi mabuti (tulad sa pakiramdam, pag-uugali, pangyayari, katangian, kalagayan, atbp.).",
+    "example": "Ang masamâng ugali ni David ang nagdala sa kanya sa panganib."
+  },
+  {
+    "word": "SANAY",
+    "tuldik": "sánay",
+    "meaning": "Paraan ng paulit-ulit na paggawa ng isang gawaing ibig matutuhan nang lubusan.",
+    "example": "Isang taong nagsánay si Flor upang maging matatas siya sa pagsasalita ng Ingles."
+  },
+  {
+    "word": "SANAY",
+    "tuldik": "sanáy",
+    "meaning": "Marunong na; may malawak na karanasan.",
+    "example": "Sanáy na sanáy magluto si Kardeng mga putaheng Pilipino."
+  },
+  {
+    "word": "SAYA",
+    "tuldik": "sáya",
+    "meaning": "Maluwang na kasuotang pang-ibabâ na karaniwang hanggang tuhod o higit pa ang babà.",
+    "example": "Ang baro’t sáya na suot ni Maria ang nagpatangi sa kanyang dinaluhan na pista."
+  },
+  {
+    "word": "SAYA",
+    "tuldik": "sayá",
+    "meaning": "Damdáming nakukuha sa mga kanais-nais na kalagayan, gaya ng tagumpay, paglilibang, kasapatan, atbp.",
+    "example": "Makikita ang sayá sa mga mukha ng mga batàng nakatanggap ng libreng tsinelas."
+  },
+  {
+    "word": "SAWA",
+    "tuldik": "sawà",
+    "meaning": "Pagkawala ng gana sa anumang labis-labis o paulit-ulit na ginagawa, kinokonsumo, nararanasan, atbp.",
+    "example": "Nagsasawà na si Sabel sa araw-araw nilang ulam na gulay."
+  },
+  {
+    "word": "SAWA",
+    "tuldik": "sawá",
+    "meaning": "Malaking ahas na walang kamandag, ngunit nililingkisan ang mga kaaway at hayop na ibig kainin.",
+    "example": "Kinain ng sawá ang alagang manok ni Selso."
+  },
+  {
+    "word": "SAWA",
+    "tuldik": "sawâ",
+    "meaning": "Walang gana o interes sa anumang labis na tinatamasa o sa isang gawaing laging ginagawa.",
+    "example": "Sawâ na ang mag-asawa sa araw-araw nilang pagsasama."
+  },
+  {
+    "word": "SIKAT",
+    "tuldik": "síkat",
+    "meaning": "Maluwang na kasuotang pang-ibabâ na karaniwang hanggang tuhod o higit pa ang babà.",
+    "example": "Ang síkat ng araw ay nakasisilaw."
+  },
+  {
+    "word": "SIKAT",
+    "tuldik": "sikát",
+    "meaning": "Damdáming nakukuha sa mga kanais-nais na kalagayan, gaya ng tagumpay, paglilibang, kasapatan, atbp.",
+    "example": "Sikát na mang-aawit si Sarah Geronimo."
+  },
+  {
+    "word": "SIPA",
+    "tuldik": "sipà",
+    "meaning": "Malakas na pagpapatama ng paa sa anuman.",
+    "example": "Nabasag ang bintana nang mapalakas ang sipà sa bola ni Karlos."
+  },
+  {
+    "word": "SIPA",
+    "tuldik": "sipà",
+    "meaning": "Larong gumagamit ng bolang yarì sa nilálang yantok at sinisipa ng magkalaban.",
+    "example": "Magaling sa larong sipà si Pedro."
+  },
+  {
+    "word": "SUKA",
+    "tuldik": "súka",
+    "meaning": "Hindi sinasadyang paglabas ng laman ng tiyan kung sumasamâ ang sikmura o masakít ang tiyan.",
+    "example": "Napasúka si Jambo dahil sa sobrang kabusugan."
+  },
+  {
+    "word": "SUKA",
+    "tuldik": "sukà",
+    "meaning": "Likido na pinaasim mula sa niyog, bulé, bigas, at iba pa na karaniwang ginagawang pampalása sa mga lutuíng ulam at ginagawang sawsáwan.",
+    "example": "Masarap kinilaw na isda kapag may sukà."
+  },
+  {
+    "word": "SUNOG",
+    "tuldik": "súnog",
+    "meaning": "Pagkasira ng anuman dahil sa apoy; pagliliyab ng isang bagay.",
+    "example": "Malakas ang súnog na tumupok sa maraming kabahayan."
+  },
+  {
+    "word": "SUNOG",
+    "tuldik": "Sunóg",
+    "meaning": "Naubos ng apoy; naging uling ang labí.",
+    "example": "Sunóg na at hindi na mapakikinabangan ang inihaw na isda ni Helen."
+  },
+  {
+    "word": "SUSO",
+    "tuldik": "súso",
+    "meaning": "Maumbok na bahagi ng dibdib (kung sa tao) o ng tiyan (kung sa mga hayop) na inuut-ot ng kanilang mga anak kung pinakakain.",
+    "example": "Ang súso ay pribadong bahagi ng katawan ng mga kababaihan."
+  },
+  {
+    "word": "SUSO",
+    "tuldik": "susô",
+    "meaning": "Moluskong hugis-balisungsong na matatagpuan sa mga ilog, palayán, at may angkin itong pinakabahay na dalá rin niya saanman tumúngo.",
+    "example": "Nangongolekta ng susô si Anton sa bukid upang paglaruan."
+  },
+  {
+    "word": "TABLA",
+    "tuldik": "tablá",
+    "meaning": "Manipis at malapad na kahoy mula sa tinistis na troso (gaya ng ginagamit na pansahig, pandingding, muwebles, atbp.).",
+    "example": "Ang tablá na ginamit pandingding sa bahay ni Tanggol ay nabubulok na."
+  },
+  {
+    "word": "TABLA",
+    "tuldik": "tablá",
+    "meaning": "Nauukol sa kawalan ng panalo sa isang paligsahan dahil sa parehong katayuan ng mga kalahok.",
+    "example": "Tablá ang iskor ng dalawang koponan sa larong basketbol."
+  },
+  {
+    "word": "TALA",
+    "tuldik": "talà",
+    "meaning": "Alinman sa mga napakaliwanag na bituin sa kalangitan.",
+    "example": "Ang mga talà sa kalangitan ay nagniningning."
+  },
+  {
+    "word": "TALA",
+    "tuldik": "talâ",
+    "meaning": "Pagsusulat ng anumang detalye upang makatulong sa memorya, magsilbing katibayan, muling masangguni sa hinaharap, o maging dagdag na paliwanag.",
+    "example": "Mahigli magtalâ ng mga nangyayari sa kasalukuyan si Marie."
+  },
+  {
+    "word": "TASA",
+    "tuldik": "tása",
+    "meaning": "Kasangkapang tíla maliit na mangkok at karaniwang inuman ng kape, tsaa, at tsokolate.",
+    "example": "Ang biniling tása ni Nene ay kulay pula."
+  },
+  {
+    "word": "TASA",
+    "tuldik": "tasá",
+    "meaning": "Pagpapatulis sa dulo ng lapis.",
+    "example": "Ang tasá ng lapis ni Ben ay napakatulis."
+  },
+  {
+    "word": "TAYO",
+    "tuldik": "táyo",
+    "meaning": "Panghalip panao, nása kaukulang palagyo, unang panauhan, maramihan, at sumasaklaw sa nagsasalita at sa kinakausap.",
+    "example": "Táyo ang mag-aahon sa kinabukasan ng ating bayan."
+  },
+  {
+    "word": "TAYO",
+    "tuldik": "tayô",
+    "meaning": "Tuwid na ayos ng katawan habang nakatapak sa isang sahig.",
+    "example": "Ang tayô ng mga sundalo sa initan ay tuwid na tuwid."
+  },
+  {
+    "word": "TUBO",
+    "tuldik": "túbo",
+    "meaning": "Mahabà, payat, at hungkag na silindrong ginagámit na daluyan ng likido.",
+    "example": "Ang túbo ng tubig ni aling Nena ay butas."
+  },
+  {
+    "word": "TUBO",
+    "tuldik": "tubó",
+    "meaning": "Halamang-damo (Saccharum officinarum) na tumataas nang hanggang 5 metro, mahabà ngunit makitid ang dahon, lunti at lila ang katawan, at ginagamit sa paggawa ng asukal, sukà, atbp.",
+    "example": "Ang itinanim ni nanay na tubò sa bakuran ay napakatamis."
+  },
+  {
+    "word": "TUBO",
+    "tuldik": "tubò",
+    "meaning": "Proseso ng likás na paglaki ng isang halaman kung napangangalagaan. Paglitaw ng anumang organikong substance.",
+    "example": "Malusog ang tubò ng mga punlang palay na itinanim ni Rigor."
+  },
+  {
+    "word": "TUBO",
+    "tuldik": "tubò",
+    "meaning": "Dagdag na halaga sa presyo ng anumang ipinagbibili upang magsilbing pakinabang.",
+    "example": "Mataas ang tubò ni tatay Juan sa kanyang mga panindang bulaklak."
+  },
+  {
+    "word": "UPO",
+    "tuldik": "úpo",
+    "meaning": "Halamang baging (Lagenaria seceraria) na lungtuian at namumunga.",
+    "example": "Masarap na ulam ang úpo kapag ginisa."
+  },
+  {
+    "word": "UPO",
+    "tuldik": "upô",
+    "meaning": "Ayos ng tao o hayop na nakalapat ang puwit sa isang rabaw o muwebles na maaaring pagpahingahan.",
+    "example": "Nakaupô sa duyan ang mga bata habang nagpapahinga."
+  }
+]
