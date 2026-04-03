@@ -1,8 +1,11 @@
-import { IconSymbol } from "@/components/ui/icon-symbol";
+import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import React from "react";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function TabLayout() {
+  const insets = useSafeAreaInsets();
+
   return (
     <Tabs
       screenOptions={{
@@ -11,45 +14,44 @@ export default function TabLayout() {
           backgroundColor: "#fff",
           borderTopWidth: 1,
           borderTopColor: "#e0e0e0",
-          height: 70,
+          height: 70 + insets.bottom,
+          paddingBottom: insets.bottom,
         },
         tabBarLabelStyle: {
-          fontFamily: "Poppins",
+          fontFamily: "Poppins-Medium",
           fontSize: 12,
+          marginBottom: 4,
         },
         tabBarActiveTintColor: "#000",
         tabBarInactiveTintColor: "#777",
       }}
     >
-      {/* HOME */}
       <Tabs.Screen
         name="home"
         options={{
           title: "Home",
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={26} name="house.fill" color={color} />
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="home" size={size ?? 26} color={color} />
           ),
         }}
       />
 
-      {/* NOTES / LESSONS */}
       <Tabs.Screen
         name="notes"
         options={{
           title: "Notes",
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={26} name="book.fill" color={color} />
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="book" size={size ?? 26} color={color} />
           ),
         }}
       />
 
-      {/* ABOUT */}
       <Tabs.Screen
         name="about"
         options={{
           title: "About",
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={26} name="info.circle.fill" color={color} />
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="information-circle" size={size ?? 26} color={color} />
           ),
         }}
       />

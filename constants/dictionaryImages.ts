@@ -23,6 +23,11 @@ export const dictionaryImages: Record<string, any> = {
   "bálat": require("../assets/larawan/balat/balat1.png"),
   "balát": require("../assets/larawan/balat/balat2.png"),
 
+  // BALOT
+  "balót": require("../assets/larawan/balot/balot1.jpg"),
+  "bálot": require("../assets/larawan/balot/balot2.jpg"),
+  "bálot2": require("../assets/larawan/balot/balot3.png"),
+
   // BANDA
   "bánda": require("../assets/larawan/banda/banda1.png"),
   "bandá": require("../assets/larawan/banda/banda2.png"),
@@ -70,6 +75,11 @@ export const dictionaryImages: Record<string, any> = {
   // DAMA
   "dáma": require("../assets/larawan/dama/dama1.png"),
 
+  //DAIG
+  "daíg": require("../assets/larawan/daig/daig1.jpg"),
+  "dáig": require("../assets/larawan/daig/daig2.jpg"),
+  "daíg2": require("../assets/larawan/daig/daig3.png"),
+
   // GABI
   "gábi": require("../assets/larawan/gabi/gabi1.png"),
   "gabí": require("../assets/larawan/gabi/gabi2.png"),
@@ -104,6 +114,7 @@ export const dictionaryImages: Record<string, any> = {
 
   // HIRAP
   "hírap": require("../assets/larawan/hirap/hirap1.png"),
+  "hírap2": require("../assets/larawan/hirap/hirap3.png"),
   "hiráp": require("../assets/larawan/hirap/hirap2.png"),
 
   // HULI
@@ -166,9 +177,10 @@ export const dictionaryImages: Record<string, any> = {
 
   // PUNO
   "punò": require("../assets/larawan/puno/puno1.png"),
+  "punò2": require("../assets/larawan/puno/puno3.png"),
   "punô": require("../assets/larawan/puno/puno2.png"),
 
-  // SAKA
+  // SA
   "sáka": require("../assets/larawan/saka/saka1.png"),
   "sakâ": require("../assets/larawan/saka/saka2.png"),
 
@@ -176,9 +188,26 @@ export const dictionaryImages: Record<string, any> = {
   "sákay": require("../assets/larawan/sakay/sakay1.png"),
   "sakáy": require("../assets/larawan/sakay/sakay2.png"),
 
+  //SAKOP
+  "sakóp": require("../assets/larawan/sakop/sakop1.png"),
+  "sakóp2": require("../assets/larawan/sakop/sakop2.png"),
+
   // SALA
   "sála": require("../assets/larawan/sala/sala1.png"),
   "salá": require("../assets/larawan/sala/sala2.png"),
+
+  //SILA
+  "síla": require("../assets/larawan/sila/sila1.jpg"),
+  "silá": require("../assets/larawan/sila/sila2.jpg"),
+  "silá2": require("../assets/larawan/sila/sila3.jpg"),
+
+  //SILANG
+  "sílang": require("../assets/larawan/silang/silang1.jpg"),
+  "sílang2": require("../assets/larawan/silang/silang2.png"),
+
+  //SIYA
+  "siyá": require("../assets/larawan/siya/siya1.png"),
+  "siyá2": require("../assets/larawan/siya/siya2.png"),
 
   // SAMA
   "sáma": require("../assets/larawan/sama/sama1.png"),
@@ -234,4 +263,8 @@ export const dictionaryImages: Record<string, any> = {
   // UPO
   "úpo": require("../assets/larawan/upo/upo1.png"),
   "upô": require("../assets/larawan/upo/upo2.png"),
+
+  //WALA
+  "walâ": require("../assets/larawan/wala/wala2.jpg"),
+  "walâ2": require("../assets/larawan/wala/wala3.png"),
 };

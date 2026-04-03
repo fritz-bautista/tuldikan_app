@@ -1,18 +1,20 @@
+import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useRouter } from "expo-router";
-import React, { useEffect, useState } from "react";
+import { useFocusEffect, useRouter } from "expo-router"; // Added useFocusEffect
+import React, { useCallback, useState } from "react"; // Added useCallback
 import {
-    Dimensions,
-    FlatList,
-    ImageBackground,
-    Pressable,
-    StyleSheet,
-    Text,
-    View,
+  Dimensions,
+  FlatList,
+  ImageBackground,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 import RenderHtml from "react-native-render-html";
 
 const SCREEN_WIDTH = Dimensions.get("window").width;
+const COLUMN_WIDTH = (SCREEN_WIDTH - 60) / 2;
 
 export default function NotesScreen() {
   const router = useRouter();
@@ -20,22 +22,31 @@ export default function NotesScreen() {
   const [deleteMode, setDeleteMode] = useState(false);
   const STORAGE_KEY = "user_notes";
 
-  useEffect(() => {
-    const loadNotes = async () => {
-      const data = await AsyncStorage.getItem(STORAGE_KEY);
-      if (data) setNotes(JSON.parse(data));
-    };
-    loadNotes();
-  }, []);
+  // --- UPDATED LOADING LOGIC ---
+  useFocusEffect(
+    useCallback(() => {
+      const loadNotes = async () => {
+        try {
+          const data = await AsyncStorage.getItem(STORAGE_KEY);
+          if (data) {
+            setNotes(JSON.parse(data));
+          }
+        } catch (e) {
+          console.error("Failed to load notes", e);
+        }
+      };
+
+      loadNotes();
+    }, [])
+  );
+  // ------------------------------
 
   const createNewNote = async () => {
-    const newId = Date.now().toString(); // simple unique ID
-    const newNote = {
-      id: newId,
-      title: "",
-      content: "",
-    };
+    const newId = Date.now().toString();
+    const newNote = { id: newId, title: "", content: "" };
     const updatedNotes = [newNote, ...notes];
+    
+    // Update local state first for responsiveness
     setNotes(updatedNotes);
     await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(updatedNotes));
     router.push(`/note/${newId}`);
@@ -47,161 +58,221 @@ export default function NotesScreen() {
     await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
   };
 
-  const openNote = (id: string) => {
-    router.push(`/note/${id}`);
-  };
-
+  // ... rest of your render code (return statement and styles) remains exactly the same
   return (
-    <ImageBackground
-      source={require("../../assets/images/Background.png")}
-      style={styles.bg}
-      resizeMode="cover"
-    >
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>Talâan</Text>
+    <View style={styles.container}>
+      {/* ... (Keep all your existing ImageBackground and children here) ... */}
+       <ImageBackground
+        source={require("../../assets/images/Background.png")}
+        style={styles.bg}
+        resizeMode="cover"
+      >
+        <View style={styles.overlay} />
 
-        <View style={styles.headerButtons}>
-          <Pressable
-            style={styles.newButton}
-            onPress={createNewNote}
-          >
-            <Text style={styles.newButtonText}>+ New Note</Text>
-          </Pressable>
+        <View style={styles.header}>
+          <View>
+            <Text style={styles.headerTitle}>Talâan</Text>
+            <Text style={styles.headerSubtitle}>{notes.length} na mga tula</Text>
+          </View>
 
-          <Pressable
-            style={styles.deleteModeButton}
-            onPress={() => setDeleteMode(!deleteMode)}
-          >
-            <Text style={styles.deleteModeText}>
-              {deleteMode ? "Done" : "Delete Mode"}
-            </Text>
-          </Pressable>
-        </View>
-      </View>
-
-      <View style={styles.whitePanel}>
-        <FlatList
-          data={notes}
-          keyExtractor={(item) => item.id}
-          contentContainerStyle={{ paddingBottom: 30 }}
-          renderItem={({ item }) => (
-            <Pressable
-              style={styles.noteCard}
-              onPress={() => openNote(item.id)}
+          <View style={styles.headerActionGroup}>
+            <Pressable 
+              style={[styles.circleButton, deleteMode && styles.activeDelete]} 
+              onPress={() => setDeleteMode(!deleteMode)}
             >
-              <Text style={styles.noteTitle}>{item.title || "Untitled"}</Text>
-
-              <RenderHtml
-                contentWidth={SCREEN_WIDTH - 60}
-                source={{ html: item.content || "<p>Empty note</p>" }}
-                tagsStyles={{
-                  p: { fontFamily: "Poppins", fontSize: 16, color: "#222" },
-                  strong: { fontWeight: "700" },
-                  em: { fontStyle: "italic" },
-                }}
-                baseStyle={{ marginTop: 4 }}
-              />
-
-              {deleteMode && (
-                <Pressable
-                  style={styles.deleteButton}
-                  onPress={() => deleteNote(item.id)}
-                >
-                  <Text style={styles.deleteText}>Delete</Text>
-                </Pressable>
-              )}
+              <Ionicons name={deleteMode ? "checkmark" : "trash-outline"} size={22} color="#fff" />
             </Pressable>
-          )}
-        />
-      </View>
-    </ImageBackground>
+            
+            <Pressable style={styles.circleButton} onPress={() => router.back()}>
+               <Ionicons name="close" size={22} color="#fff" />
+            </Pressable>
+          </View>
+        </View>
+
+        <View style={styles.whitePanel}>
+          <FlatList
+            data={notes}
+            numColumns={2}
+            keyExtractor={(item) => item.id}
+            columnWrapperStyle={styles.row}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ paddingBottom: 100, paddingTop: 10 }}
+            ListEmptyComponent={
+              <View style={styles.emptyContainer}>
+                <Ionicons name="document-text-outline" size={80} color="#E2E8F0" />
+                <Text style={styles.emptyText}>Wala pang nakasulat na tula.</Text>
+              </View>
+            }
+            renderItem={({ item }) => (
+              <Pressable
+                style={[styles.noteCard, deleteMode && styles.shakingCard]}
+                onPress={() => deleteMode ? deleteNote(item.id) : router.push(`/note/${item.id}`)}
+              >
+                {deleteMode && (
+                  <View style={styles.deleteBadge}>
+                    <Ionicons name="remove-circle" size={24} color="#FF4D4D" />
+                  </View>
+                )}
+                
+                <Text style={styles.noteTitle} numberOfLines={1}>
+                  {item.title || "Walang Pamagat"}
+                </Text>
+
+                <View style={styles.htmlPreview}>
+                  <RenderHtml
+                    contentWidth={COLUMN_WIDTH - 32}
+                    source={{ html: item.content || "<p>Simulan ang pagsulat...</p>" }}
+                    tagsStyles={{
+                      p: { fontFamily: "Poppins", fontSize: 13, color: "#64748B", margin: 0 },
+                    }}
+                  />
+                </View>
+
+                <Text style={styles.noteDate}>
+                   {new Date(parseInt(item.id)).toLocaleDateString()}
+                </Text>
+              </Pressable>
+            )}
+          />
+        </View>
+
+        {!deleteMode && (
+          <Pressable style={styles.fab} onPress={createNewNote}>
+            <Ionicons name="add" size={32} color="#fff" />
+          </Pressable>
+        )}
+      </ImageBackground>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: "#000" },
   bg: { flex: 1 },
+  overlay: { ...StyleSheet.absoluteFillObject, backgroundColor: "rgba(15, 23, 42, 0.7)" },
 
+  /* HEADER */
   header: {
-    paddingTop: 70,
+    paddingTop: 60,
     paddingBottom: 40,
     paddingHorizontal: 24,
+    flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    backgroundColor: "rgba(0,0,0,0.15)",
   },
   headerTitle: {
     fontFamily: "Poppins",
-    fontSize: 38,
-    fontWeight: "700",
+    fontSize: 34,
+    fontWeight: "800",
     color: "#fff",
   },
-
-  headerButtons: {
-    paddingTop: 10,
+  headerSubtitle: {
+    color: "rgba(255,255,255,0.7)",
+    fontSize: 14,
+    fontWeight: "500",
+  },
+  headerActionGroup: {
     flexDirection: "row",
+    gap: 10,
+  },
+  circleButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: "rgba(255,255,255,0.15)",
+    justifyContent: "center",
     alignItems: "center",
+  },
+  activeDelete: {
+    backgroundColor: "#FF4D4D",
+  },
+
+  /* PANEL */
+  whitePanel: {
+    flex: 1,
+    backgroundColor: "#F8FAFC",
+    borderTopLeftRadius: 40,
+    borderTopRightRadius: 40,
+    paddingHorizontal: 20,
+  },
+  row: {
     justifyContent: "space-between",
   },
 
-  newButton: {
-    backgroundColor: "#003275",
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 24,
-    marginRight: 12,
-  },
-  newButtonText: {
-    color: "#fff",
-    fontFamily: "Poppins",
-    fontWeight: "600",
-  },
-
-  deleteModeButton: {
-    backgroundColor: "#ff4d4d",
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 24,
-  },
-  deleteModeText: { color: "#fff", fontWeight: "600", fontFamily: "Poppins" },
-
-  whitePanel: {
-    flex: 1,
-    backgroundColor: "#FFFFFF",
-
-    marginTop: -20,
-    paddingTop: 28,
-    paddingHorizontal: 24,
-  },
-
+  /* NOTE CARD */
   noteCard: {
-    backgroundColor: "#f4f4f4",
-    borderRadius: 24,
-    padding: 20,
-    marginBottom: 16,
-    borderWidth: 2,
-    borderColor: "#c4c4c4",
-    elevation: 4,
+    backgroundColor: "#fff",
+    width: COLUMN_WIDTH,
+    borderRadius: 20,
+    padding: 16,
+    marginTop: 15,
+    minHeight: 160,
+    // Soft shadow
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.05,
+    shadowRadius: 10,
+    elevation: 3,
   },
-
+  shakingCard: {
+    borderWidth: 1.5,
+    borderColor: "#FF4D4D",
+    backgroundColor: "#FFF5F5",
+  },
+  deleteBadge: {
+    position: "absolute",
+    top: -8,
+    right: -8,
+    zIndex: 10,
+    backgroundColor: "#fff",
+    borderRadius: 12,
+  },
   noteTitle: {
     fontFamily: "Poppins",
-    fontSize: 20,
+    fontSize: 16,
+    fontWeight: "700",
+    color: "#1E293B",
+    marginBottom: 6,
+  },
+  htmlPreview: {
+    flex: 1,
+    maxHeight: 80,
+    overflow: "hidden",
+  },
+  noteDate: {
+    fontSize: 10,
+    color: "#94A3B8",
+    marginTop: 10,
     fontWeight: "600",
-    color: "#000000",
-    marginBottom: 8,
   },
 
-  deleteButton: {
-    marginTop: 10,
-    backgroundColor: "#ff4d4d",
-    paddingVertical: 12,
-    borderRadius: 20,
+  /* FAB */
+  fab: {
+    position: "absolute",
+    bottom: 30,
+    right: 24,
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: "#2563EB",
+    justifyContent: "center",
     alignItems: "center",
+    elevation: 8,
+    shadowColor: "#2563EB",
+    shadowOpacity: 0.4,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 5 },
   },
-  deleteText: {
-    color: "#fff",
+
+  /* EMPTY STATE */
+  emptyContainer: {
+    alignItems: "center",
+    marginTop: 100,
+  },
+  emptyText: {
     fontFamily: "Poppins",
-    fontWeight: "600",
     fontSize: 16,
+    color: "#94A3B8",
+    marginTop: 10,
   },
 });

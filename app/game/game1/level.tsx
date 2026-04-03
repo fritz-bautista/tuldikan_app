@@ -1,304 +1,301 @@
-import { useMemo, useState } from "react";
+import { Ionicons } from "@expo/vector-icons";
+import { Audio } from "expo-av";
+import { useRouter } from "expo-router";
+import { useEffect, useMemo, useState } from "react";
 import {
+  Alert,
+  Dimensions,
   Image,
-  ImageBackground,
+  ImageBackground, // Idinagdag ito
+  Platform,
   Pressable,
+  SafeAreaView,
+  StatusBar,
   StyleSheet,
   Text,
   View,
 } from "react-native";
 import { dictionaryImages } from "../../../constants/dictionaryImages";
 
+const SCREEN_WIDTH = Dimensions.get("window").width;
+
 type Question = {
   images: any[];
   answer: string;
 };
 
-/* TARGET ANSWERS */
-const ANSWERS = [
-  "hírap",
-  "bálot",
-  "sakít",
-  "silà",
-  "daíg",
-  "sakóp",
-  "punò",
-  "sílang",
-  "walâ",
-  "siyá",
-];
-
+const ANSWERS = ["hírap", "bálot", "sakít", "silà", "daíg", "punò", "sílang", "walâ", "siyá", "sakóp"];
 const ALPHABET = "abcdefghijklmnopqrstuvwxyzáéíóúàèìòùâêîôû".split("");
 
 export default function TwoPicsOneWord() {
+  const router = useRouter();
+  const [index, setIndex] = useState(0);
+  const [selected, setSelected] = useState<string[]>([]);
+  const [usedIndexes, setUsedIndexes] = useState<number[]>([]);
+  const [message, setMessage] = useState("");
+  const [score, setScore] = useState(0);
+  const [answered, setAnswered] = useState(false);
+  const [sound, setSound] = useState<Audio.Sound | null>(null);
+  const [muted, setMuted] = useState(false);
+
+  // PREPARE QUESTIONS
   const questions = useMemo<Question[]>(() => {
     const grouped: Record<string, any[]> = {};
-
-    // Group dictionaryImages by base word ignoring numbers, lowercase
     Object.entries(dictionaryImages).forEach(([key, image]) => {
       const base = key.replace(/\d+$/, "").toLowerCase();
       if (!grouped[base]) grouped[base] = [];
       grouped[base].push(image);
     });
-
-    // Build questions from ANSWERS array
     return ANSWERS.map((answer) => {
       const imgs = grouped[answer.toLowerCase()];
       if (!imgs || imgs.length === 0) return null;
-      return { images: imgs.slice(0, 2), answer }; // slice will work even if only 1 image
+      return { images: imgs.slice(0, 2), answer };
     }).filter(Boolean) as Question[];
-
   }, []);
 
-  const [index, setIndex] = useState(0);
   const current = questions[index];
 
-  const [selected, setSelected] = useState<string[]>([]);
-  const [usedIndexes, setUsedIndexes] = useState<number[]>([]);
-  const [message, setMessage] = useState("");
-
+  // KEYBOARD LETTERS
   const letters = useMemo(() => {
     if (!current) return [];
     const answerLetters = current.answer.split("");
-    const extra = ALPHABET.sort(() => 0.5 - Math.random()).slice(
-      0,
-      17 - answerLetters.length
-    );
+    const extra = ALPHABET.sort(() => 0.5 - Math.random()).slice(0, 14 - answerLetters.length);
     return [...answerLetters, ...extra].sort(() => 0.5 - Math.random());
   }, [current]);
 
+  // AUDIO LOGIC
+  useEffect(() => {
+    let soundObj: Audio.Sound | null = null;
+    const loadSound = async () => {
+      try {
+        const { sound } = await Audio.Sound.createAsync(
+          require("../../../assets/music/background.mp3"),
+          { isLooping: true, volume: 0.5 }
+        );
+        soundObj = sound;
+        setSound(sound);
+        await sound.playAsync();
+      } catch (e) { console.log(e); }
+    };
+    loadSound();
+    return () => { if (soundObj) soundObj.unloadAsync(); };
+  }, []);
+
+  const handleExit = () => {
+    if (index < questions.length && !answered) {
+      Alert.alert("Lumabas?", "Mawawala ang iyong iskor. Sigurado ka ba?", [
+        { text: "Manatili", style: "cancel" },
+        { text: "Oo", style: "destructive", onPress: () => router.back() },
+      ]);
+    } else { router.back(); }
+  };
+
+  const toggleMute = async () => {
+    if (!sound) return;
+    await sound.setIsMutedAsync(!muted);
+    setMuted(!muted);
+  };
+
   const pickLetter = (letter: string, i: number) => {
-    if (!current) return;
-    if (usedIndexes.includes(i)) return;
+    if (!current || answered || usedIndexes.includes(i)) return;
     if (selected.length >= current.answer.length) return;
-    setSelected((prev) => [...prev, letter]);
-    setUsedIndexes((prev) => [...prev, i]);
+    setSelected([...selected, letter]);
+    setUsedIndexes([...usedIndexes, i]);
   };
 
   const removeLetter = (i: number) => {
-    if (!current) return;
-    const removed = selected[i];
-    const btnIndex = letters.findIndex(
-      (l, idx) => l === removed && usedIndexes.includes(idx)
-    );
-    setSelected((prev) => prev.filter((_, idx) => idx !== i));
-    setUsedIndexes((prev) => prev.filter((x) => x !== btnIndex));
+    if (!current || answered) return;
+    const newSelected = [...selected];
+    newSelected.splice(i, 1);
+    const newUsedIndexes = [...usedIndexes];
+    newUsedIndexes.splice(i, 1);
+    setSelected(newSelected);
+    setUsedIndexes(newUsedIndexes);
   };
 
   const check = () => {
-    if (!current) return;
-    setMessage(selected.join("") === current.answer ? "✅ Tama!" : "❌ Subukan muli");
+    if (!current || answered) return;
+    const isCorrect = selected.join("") === current.answer;
+    setAnswered(true);
+    if (isCorrect) {
+      setScore(score + 1);
+      setMessage("Ang galing! Tama ka! 🎉");
+    } else {
+      setMessage(`Mali! Ang sagot ay: ${current.answer}`);
+      setSelected(current.answer.split(""));
+    }
   };
 
-  const next = () => {
-    setSelected([]);
-    setUsedIndexes([]);
-    setMessage("");
-    setIndex((prev) => prev + 1);
-  };
-
-  // handle finished game
   if (!current) {
     return (
-      <View style={styles.finish}>
-        <Text style={styles.finishText}>🎉 Tapos na ang laro!</Text>
+      <View style={styles.finishContainer}>
+        <Ionicons name="trophy" size={100} color="#FFBE0B" />
+        <Text style={styles.finishTitle}>Tapos na!</Text>
+        <Text style={styles.finalScoreText}>Iskor: {score} / {questions.length}</Text>
+        <Pressable style={styles.mainButton} onPress={() => router.back()}>
+          <Text style={styles.buttonText}>Bumalik sa Menu</Text>
+        </Pressable>
       </View>
     );
   }
 
   return (
-    <ImageBackground
-      source={require("../../../assets/images/Background.png")}
-      style={styles.bg}
-    >
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>2 Pics 1 Word</Text>
-        <Text style={styles.headerSubtitle}>
-          Hulaan ang salitang tinutukoy
-        </Text>
-      </View>
-
-      <View style={styles.whitePanel}>
-        {/* IMAGES */}
-        <View style={styles.imageRow}>
-          <Image source={current.images[0]} style={styles.image} />
-          <Image source={current.images[1]} style={styles.image} />
-        </View>
-
-        {/* ANSWER BOXES */}
-        <View style={styles.answerRow}>
-          {Array.from({ length: current.answer.length }).map((_, i) => (
-            <Pressable
-              key={i}
-              style={styles.answerBox}
-              onPress={() => selected[i] && removeLetter(i)}
-            >
-              <Text style={styles.answerText}>{selected[i] || ""}</Text>
+    <View style={{ flex: 1 }}>
+      {/* Ginagawang transparent ang notification bar area */}
+      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+      
+      <ImageBackground source={require("../../../assets/images/Background.png")} style={styles.bg}>
+        <SafeAreaView style={styles.container}>
+          
+          {/* HEADER (May padding para sa Android Notch/Status Bar) */}
+          <View style={styles.header}>
+            <View style={styles.headerLeft}>
+              <Pressable style={styles.iconBtn} onPress={handleExit}>
+                <Ionicons name="chevron-back" size={28} color="#fff" />
+              </Pressable>
+              <View style={styles.scoreBadge}>
+                <Text style={styles.scoreText}>{score}/{questions.length}</Text>
+              </View>
+            </View>
+            <Pressable style={styles.iconBtn} onPress={toggleMute}>
+              <Ionicons name={muted ? "volume-mute" : "volume-high"} size={22} color="#fff" />
             </Pressable>
-          ))}
-        </View>
+          </View>
 
-        {/* LETTER BUTTONS */}
-        <View style={styles.letters}>
-          {letters.map((l, i) => (
-            <Pressable
-              key={i}
-              style={[styles.letterBtn, usedIndexes.includes(i) && styles.disabled]}
-              onPress={() => pickLetter(l, i)}
+          {/* MAIN GAME PANEL */}
+          <View style={styles.whitePanel}>
+            <Text style={styles.instruction}>Anong salita ito?</Text>
+
+            <View style={styles.imageGrid}>
+              {current.images.map((img, i) => (
+                <View key={i} style={styles.imageWrapper}>
+                  <Image source={img} style={styles.gameImage} />
+                </View>
+              ))}
+            </View>
+
+            <View style={styles.answerRow}>
+              {Array.from({ length: current.answer.length }).map((_, i) => (
+                <Pressable key={i} style={styles.answerBox} onPress={() => selected[i] && removeLetter(i)}>
+                  <Text style={styles.answerText}>{selected[i] || ""}</Text>
+                </Pressable>
+              ))}
+            </View>
+
+            <Text style={[styles.message, { color: message.includes("Tama") ? "#4CAF50" : "#F44336" }]}>
+              {message || " "}
+            </Text>
+
+            <View style={styles.keyboard}>
+              {letters.map((l, i) => (
+                <Pressable
+                  key={i}
+                  style={[styles.letterBtn, usedIndexes.includes(i) && styles.disabled]}
+                  onPress={() => pickLetter(l, i)}
+                >
+                  <Text style={styles.letterBtnText}>{l}</Text>
+                </Pressable>
+              ))}
+            </View>
+
+            <Pressable 
+              style={[styles.mainButton, answered && { backgroundColor: '#4CAF50' }]} 
+              onPress={answered ? () => { setSelected([]); setUsedIndexes([]); setMessage(""); setAnswered(false); setIndex(index+1); } : check}
             >
-              <Text style={styles.letterText}>{l}</Text>
+              <Text style={styles.buttonText}>{answered ? "Susunod" : "Suriin"}</Text>
             </Pressable>
-          ))}
-        </View>
-
-        {/* ACTION */}
-        {message !== "✅ Tama!" ? (
-          <Pressable style={styles.button} onPress={check}>
-            <Text style={styles.buttonText}>Suriin</Text>
-          </Pressable>
-        ) : (
-          <Pressable style={styles.button} onPress={next}>
-            <Text style={styles.buttonText}>Sunod</Text>
-          </Pressable>
-        )}
-
-        {message !== "" && (
-          <Text
-            style={[
-              styles.message,
-              { color: message.includes("Tama") ? "green" : "red" },
-            ]}
-          >
-            {message}
-          </Text>
-        )}
-      </View>
-    </ImageBackground>
+          </View>
+        </SafeAreaView>
+      </ImageBackground>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   bg: { flex: 1 },
-
+  container: { 
+    flex: 1,
+    // Nilulutas ang overlap sa Notification bar (Android)
+    paddingTop: Platform.OS === "android" ? StatusBar.currentHeight : 0,
+  },
   header: {
-    paddingTop: 70,
-    paddingBottom: 24,
-    backgroundColor: "#ffbe0b",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 20,
+    paddingVertical: 15,
+  },
+  headerLeft: { flexDirection: "row", alignItems: "center", gap: 10 },
+  iconBtn: {
+    width: 42,
+    height: 42,
+    borderRadius: 12,
+    backgroundColor: "rgba(0,0,0,0.3)",
+    justifyContent: "center",
     alignItems: "center",
   },
-
-  headerTitle: {
-    fontFamily: "Poppins",
-    fontSize: 28,
-    fontWeight: "700",
-    color: "#fff",
+  scoreBadge: {
+    backgroundColor: "rgba(0,0,0,0.5)",
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 10,
   },
-
-  headerSubtitle: {
-    fontFamily: "Poppins",
-    fontSize: 14,
-    color: "rgba(255,255,255,0.9)",
-  },
+  scoreText: { color: "#fff", fontWeight: "800" },
 
   whitePanel: {
     flex: 1,
     backgroundColor: "#fff",
-    padding: 24,
+    borderTopLeftRadius: 35,
+    borderTopRightRadius: 35,
+    padding: 20,
+    alignItems: "center",
+    // Nilulutas ang overlap sa Navigation bar sa ibaba
+    marginBottom: Platform.OS === "android" ? 10 : 0, 
   },
-
-  imageRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 24,
+  instruction: { fontSize: 18, fontWeight: "900", color: "#FFBE0B", marginBottom: 15 },
+  imageGrid: { flexDirection: "row", gap: 10, marginBottom: 20 },
+  imageWrapper: {
+    width: SCREEN_WIDTH / 2 - 35,
+    height: 130,
+    borderRadius: 15,
+    backgroundColor: "#F1F5F9",
+    padding: 5,
   },
-
-  image: {
-    width: "48%",
-    height: 160,
-    borderRadius: 16,
-    resizeMode: "contain",
-  },
-
-  answerRow: {
-    flexDirection: "row",
-    justifyContent: "center",
-    marginBottom: 20,
-  },
-
+  gameImage: { width: "100%", height: "100%", resizeMode: "contain" },
+  answerRow: { flexDirection: "row", justifyContent: "center", marginBottom: 10 },
   answerBox: {
-    width: 44,
-    height: 44,
-    borderWidth: 2,
-    borderColor: "#c4c4c4",
-    borderRadius: 8,
-    marginHorizontal: 4,
+    width: 40,
+    height: 45,
+    borderBottomWidth: 3,
+    borderColor: "#CBD5E1",
+    marginHorizontal: 3,
     alignItems: "center",
     justifyContent: "center",
   },
-
-  answerText: {
-    fontSize: 20,
-    fontFamily: "Poppins",
-    fontWeight: "600",
-  },
-
-  letters: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "center",
-    marginBottom: 20,
-  },
-
+  answerText: { fontSize: 22, fontWeight: "900", color: "#1E293B" },
+  message: { fontSize: 14, fontWeight: "700", marginBottom: 10 },
+  keyboard: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 6, marginBottom: 20 },
   letterBtn: {
-    width: 44,
-    height: 44,
-    margin: 4,
+    width: 40,
+    height: 45,
+    backgroundColor: "#FFBE0B",
     borderRadius: 8,
-    backgroundColor: "#ffbe0b",
     alignItems: "center",
     justifyContent: "center",
+    elevation: 2,
   },
-
-  disabled: {
-    opacity: 0.3,
-  },
-
-  letterText: {
-    fontSize: 18,
-    fontFamily: "Poppins",
-    fontWeight: "600",
-    color: "#fff",
-  },
-
-  button: {
-    backgroundColor: "#ffbe0b",
-    paddingVertical: 16,
-    borderRadius: 30,
+  letterBtnText: { fontSize: 18, fontWeight: "800", color: "#fff" },
+  disabled: { opacity: 0.2 },
+  mainButton: {
+    backgroundColor: "#FFBE0B",
+    width: "100%",
+    paddingVertical: 15,
+    borderRadius: 15,
     alignItems: "center",
-    marginBottom: 10,
+    marginTop: "auto", // Tinutulak nito ang button sa pinaka-ibaba ng panel
   },
-
-  buttonText: {
-    fontFamily: "Poppins",
-    fontSize: 18,
-    fontWeight: "600",
-    color: "#fff",
-  },
-
-  message: {
-    textAlign: "center",
-    fontSize: 16,
-    fontFamily: "Poppins",
-  },
-
-  finish: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
-  finishText: {
-    fontSize: 22,
-    fontWeight: "700",
-  },
+  buttonText: { color: "#fff", fontSize: 18, fontWeight: "800" },
+  finishContainer: { flex: 1, justifyContent: "center", alignItems: "center", padding: 20 },
+  finishTitle: { fontSize: 24, fontWeight: "900", marginTop: 20 },
+  finalScoreText: { fontSize: 18, marginVertical: 20 },
 });

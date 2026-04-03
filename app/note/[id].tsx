@@ -1,14 +1,17 @@
+import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
 import {
-    ImageBackground,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  ImageBackground,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from "react-native";
 import { RichEditor, RichToolbar, actions } from "react-native-pell-rich-editor";
 
@@ -44,142 +47,166 @@ export default function NoteEditor() {
     router.back();
   };
 
-  const cancelEdit = () => {
-    router.back();
-  };
-
   return (
-    <ImageBackground
-      source={require("../../assets/images/Background.png")}
-      style={styles.bg}
-      resizeMode="cover"
-    >
-      {/* HEADER */}
-      <View style={styles.header}>
-        <Pressable style={styles.cancelButton} onPress={cancelEdit}>
-          <Text style={styles.cancelText}>Cancel</Text>
-        </Pressable>
+    <View style={styles.container}>
+      <ImageBackground
+        source={require("../../assets/images/Background.png")}
+        style={styles.bg}
+        resizeMode="cover"
+      >
+        <View style={styles.overlay} />
 
-        <Text style={styles.headerTitle}>Edit Note</Text>
+        {/* HEADER */}
+        <View style={styles.header}>
+          <Pressable style={styles.iconButton} onPress={() => router.back()}>
+            <Ionicons name="close-outline" size={28} color="#fff" />
+          </Pressable>
 
-        <Pressable style={styles.saveTopButton} onPress={saveNote}>
-          <Text style={styles.saveTextTop}>Save</Text>
-        </Pressable>
-      </View>
+          <Text style={styles.headerTitle}>I-edit ang Tula</Text>
 
-      {/* CONTENT PANEL */}
-      <View style={styles.whitePanel}>
-        <ScrollView contentContainerStyle={{ paddingBottom: 30 }}>
-          {/* TITLE */}
-          <TextInput
-            style={styles.titleInput}
-            placeholder="Title"
-            value={title}
-            onChangeText={setTitle}
-          />
+          <Pressable style={styles.saveButton} onPress={saveNote}>
+            <Text style={styles.saveButtonText}>I-save</Text>
+          </Pressable>
+        </View>
 
-          {/* RICH EDITOR */}
-          <RichEditor
-            ref={richText}
-            initialContentHTML={content}
-            placeholder="Start typing your note..."
-            onChange={(text) => setContent(text)}
-            editorStyle={{
-              backgroundColor: "#f4f4f4",
-              color: "#222",
-              placeholderColor: "#888",
-              contentCSSText: "font-family: Poppins; font-size:16px;",
-            }}
-            style={styles.richEditor}
-          />
+        {/* EDITOR PANEL */}
+        <KeyboardAvoidingView 
+          behavior={Platform.OS === "ios" ? "padding" : "height"} 
+          style={styles.whitePanel}
+        >
+          <ScrollView 
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+          >
+            {/* TITLE INPUT */}
+            <TextInput
+              style={styles.titleInput}
+              placeholder="Pamagat ng iyong tula..."
+              placeholderTextColor="#94A3B8"
+              value={title}
+              onChangeText={setTitle}
+              multiline={false}
+            />
 
-          {/* TOOLBAR */}
+            <View style={styles.divider} />
+
+            {/* RICH EDITOR */}
+            <RichEditor
+              ref={richText}
+              initialContentHTML={content}
+              placeholder="Dito magsisimula ang iyong obra maestra..."
+              onChange={(text) => setContent(text)}
+              editorStyle={{
+                backgroundColor: "transparent",
+                color: "#1E293B",
+                placeholderColor: "#CBD5E1",
+                contentCSSText: "font-family: Poppins; font-size: 17px; min-height: 400px;",
+              }}
+              style={styles.richEditor}
+            />
+          </ScrollView>
+
+          {/* TOOLBAR (Floating at the bottom of the panel) */}
           <RichToolbar
             editor={richText}
-            actions={[actions.setBold, actions.setItalic, actions.insertBulletsList, actions.insertOrderedList]}
-            iconMap={{
-              [actions.setBold]: () => <Text style={{ fontWeight: "700" }}>B</Text>,
-              [actions.setItalic]: () => <Text style={{ fontStyle: "italic" }}>I</Text>,
-            }}
+            actions={[
+              actions.setBold,
+              actions.setItalic,
+              actions.insertBulletsList,
+              actions.insertOrderedList,
+              actions.undo,
+              actions.redo,
+            ]}
             style={styles.toolbar}
+            selectedIconTint="#2563EB"
+            iconTint="#64748B"
           />
-        </ScrollView>
-      </View>
-    </ImageBackground>
+        </KeyboardAvoidingView>
+      </ImageBackground>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: "#000" },
   bg: { flex: 1 },
+  overlay: { ...StyleSheet.absoluteFillObject, backgroundColor: "rgba(15, 23, 42, 0.75)" },
 
+  /* HEADER */
   header: {
-    paddingTop: 60,
-    paddingBottom: 20,
-    paddingHorizontal: 24,
+    paddingTop: 50,
+    paddingBottom: 30,
+    paddingHorizontal: 20,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: "rgba(0,0,0,0.15)",
   },
-
   headerTitle: {
     fontFamily: "Poppins",
-    fontSize: 22,
+    fontSize: 18,
     fontWeight: "700",
     color: "#fff",
   },
-
-  cancelButton: {
-    backgroundColor: "#ff4d4d",
-    paddingHorizontal: 16,
-    paddingVertical: 6,
+  iconButton: {
+    width: 40,
+    height: 40,
     borderRadius: 20,
+    backgroundColor: "rgba(255,255,255,0.15)",
+    justifyContent: "center",
+    alignItems: "center",
   },
-  cancelText: { color: "#fff", fontWeight: "600", fontFamily: "Poppins" },
-
-  saveTopButton: {
-    backgroundColor: "#003275",
-    paddingHorizontal: 16,
-    paddingVertical: 6,
+  saveButton: {
+    backgroundColor: "#2563EB",
+    paddingHorizontal: 20,
+    paddingVertical: 8,
     borderRadius: 20,
+    shadowColor: "#2563EB",
+    shadowOpacity: 0.3,
+    shadowRadius: 5,
+    elevation: 4,
   },
-  saveTextTop: { color: "#fff", fontWeight: "600", fontFamily: "Poppins" },
+  saveButtonText: {
+    color: "#fff",
+    fontWeight: "700",
+    fontFamily: "Poppins",
+  },
 
+  /* WHITE PANEL */
   whitePanel: {
     flex: 1,
     backgroundColor: "#fff",
     borderTopLeftRadius: 40,
     borderTopRightRadius: 40,
-    marginTop: -10,
-    paddingTop: 24,
+    paddingTop: 30,
     paddingHorizontal: 24,
   },
 
   titleInput: {
     fontFamily: "Poppins",
-    fontSize: 18,
-    fontWeight: "700",
-    marginBottom: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: "#999999",
-    paddingVertical: 8,
+    fontSize: 24,
+    fontWeight: "800",
+    color: "#0F172A",
+    marginBottom: 10,
+    paddingVertical: 5,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: "#F1F5F9",
+    marginBottom: 20,
   },
 
   richEditor: {
-    fontFamily: "Poppins",
-    minHeight: 250,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: "#c4c4c4",
-    marginBottom: 12,
-    padding: 12,
+    flex: 1,
+    minHeight: 400,
   },
 
+  /* TOOLBAR */
   toolbar: {
-    backgroundColor: "#fff",
-    borderRadius: 20,
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: "#c4c4c4",
+    backgroundColor: "#F8FAFC",
+    borderTopWidth: 1,
+    borderTopColor: "#E2E8F0",
+    borderRadius: 0,
+    marginHorizontal: -24, // Para dikit sa edges ng panel
+    paddingBottom: Platform.OS === 'ios' ? 20 : 0, // Padding para sa safe area
   },
 });

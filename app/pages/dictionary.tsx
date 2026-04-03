@@ -1,3 +1,4 @@
+import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import {
@@ -47,190 +48,255 @@ export default function DictionaryScreen() {
   }, [search]);
 
   return (
-    <ImageBackground
-      source={require("../../assets/images/Background.png")}
-      style={styles.bg}
-      resizeMode="cover"
-    >
-      {/* HEADER */}
-      <View style={styles.header}>
-        <View style={styles.headerTextContainer}>
+    <View style={styles.container}>
+      <ImageBackground
+        source={require("../../assets/images/Background.png")}
+        style={styles.bg}
+        resizeMode="cover"
+      >
+        <View style={styles.overlay} />
+
+        {/* HEADER */}
+        <View style={styles.header}>
+          <Pressable style={styles.iconButton} onPress={() => router.back()}>
+            <Ionicons name="chevron-back" size={24} color="#fff" />
+          </Pressable>
           <Text style={styles.headerTitle}>Diksiyonaryo</Text>
           <Text style={styles.headerSubtitle}>
             Hanapin at alamin ang kahulugan ng mga salita
           </Text>
         </View>
-      </View>
 
-      {/* CONTENT */}
-      <View style={styles.whitePanel}>
-        {/* SEARCH */}
-        <TextInput
-          placeholder="Hanapin ang Salita"
-          placeholderTextColor="#777"
-          style={styles.searchInput}
-          value={search}
-          onChangeText={setSearch}
-        />
+        {/* WHITE PANEL */}
+        <View style={styles.whitePanel}>
+          {/* SEARCH BOX */}
+          <View style={styles.searchContainer}>
+            <Ionicons name="search" size={20} color="#9CA3AF" />
+            <TextInput
+              placeholder="Hanapin ang Salita..."
+              placeholderTextColor="#9CA3AF"
+              style={styles.searchInput}
+              value={search}
+              onChangeText={setSearch}
+            />
+            {search.length > 0 && (
+              <Pressable onPress={() => setSearch("")}>
+                <Ionicons name="close-circle" size={18} color="#9CA3AF" />
+              </Pressable>
+            )}
+          </View>
 
-        {/* LETTER LIST */}
-        <FlatList
-          data={categories}
-          keyExtractor={(item) => item.letter}
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingBottom: 30 }}
-          renderItem={({ item }) => {
-            const expanded = expandedCategory === item.letter;
+          {/* LETTER LIST */}
+          <FlatList
+            data={categories}
+            keyExtractor={(item) => item.letter}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ paddingBottom: 40 }}
+            renderItem={({ item }) => {
+              const expanded = expandedCategory === item.letter || search.length > 0;
 
-            return (
-              <View>
-                {/* LETTER CARD */}
-                <Pressable
-                  style={styles.lessonCard}
-                  onPress={() =>
-                    setExpandedCategory(expanded ? null : item.letter)
-                  }
-                >
-                  <Text style={styles.lessonTitle}>{item.letter}</Text>
-                  <Text style={styles.lessonDesc}>
-                    {item.words.length} salita
-                  </Text>
-                </Pressable>
+              return (
+                <View style={styles.categoryWrapper}>
+                  {/* LETTER HEADER */}
+                  <Pressable
+                    style={[
+                      styles.letterCard,
+                      expanded && styles.letterCardExpanded
+                    ]}
+                    onPress={() =>
+                      setExpandedCategory(expandedCategory === item.letter ? null : item.letter)
+                    }
+                  >
+                    <View style={styles.letterCircle}>
+                      <Text style={styles.letterText}>{item.letter}</Text>
+                    </View>
+                    <Text style={styles.letterInfo}>{item.words.length} na salita</Text>
+                    <Ionicons 
+                      name={expanded ? "chevron-up" : "chevron-down"} 
+                      size={20} 
+                      color="#9CA3AF" 
+                    />
+                  </Pressable>
 
-                {/* WORDS */}
-                {expanded &&
-                  item.words.map((word, index) => (
-                    <Pressable
-                      key={index}
-                      style={styles.wordCard}
-                      onPress={() =>
-                        router.push({
-                          pathname: "/dictionary/detail",
-                          params: {
-                            word: word.word,
-                            tuldik: word.tuldik,
-                            meaning: word.meaning,
-                            example: word.example,
-                          },
-                        })
-                      }
-                    >
-                      <Text style={styles.wordTitle}>{word.tuldik}</Text>
-                    </Pressable>
-                  ))}
-              </View>
-            );
-          }}
-        />
-      </View>
-    </ImageBackground>
+                  {/* WORDS UNDER THIS LETTER */}
+                  {expanded && (
+                    <View style={styles.wordListContainer}>
+                      {item.words.map((word, index) => (
+                        <Pressable
+                          key={index}
+                          style={({ pressed }) => [
+                            styles.wordRow,
+                            pressed && { backgroundColor: "#FDF2F8" }
+                          ]}
+                          onPress={() =>
+                            router.push({
+                              pathname: "/dictionary/detail",
+                              params: {
+                                word: word.word,
+                                tuldik: word.tuldik,
+                                meaning: word.meaning,
+                                example: word.example,
+                              },
+                            })
+                          }
+                        >
+                          <Text style={styles.wordTitle}>{word.tuldik}</Text>
+                          <Ionicons name="arrow-forward-circle-outline" size={20} color="#FF006E" />
+                        </Pressable>
+                      ))}
+                    </View>
+                  )}
+                </View>
+              );
+            }}
+          />
+        </View>
+      </ImageBackground>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  bg: {
-    flex: 1,
+  container: { flex: 1, backgroundColor: "#000" },
+  bg: { flex: 1 },
+  overlay: { 
+    ...StyleSheet.absoluteFillObject, 
+    backgroundColor: "rgba(255, 0, 110, 0.85)" // Solid Magenta/Pink vibe
   },
 
   /* HEADER */
   header: {
-    paddingTop: 70,
-    paddingBottom: 24,
-    backgroundColor: "#ff006e",
+    paddingTop: 60,
+    paddingBottom: 40,
+    paddingHorizontal: 24,
     alignItems: "center",
   },
-
-  headerTextContainer: {
+  iconButton: {
+    position: 'absolute',
+    left: 24,
+    top: 60,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: "rgba(255,255,255,0.2)",
+    justifyContent: "center",
     alignItems: "center",
   },
-
   headerTitle: {
-    fontFamily: "Poppins",
-    fontSize: 28,
-    fontWeight: "700",
+    fontSize: 30,
+    fontWeight: "800",
     color: "#fff",
     letterSpacing: -1,
-    lineHeight: 32,
   },
-
   headerSubtitle: {
     marginTop: 6,
-    fontFamily: "Poppins",
     fontSize: 14,
-    fontWeight: "500",
     color: "rgba(255,255,255,0.9)",
-    letterSpacing: -0.3,
     textAlign: "center",
-    width: 260,
+    width: "80%",
+    lineHeight: 20,
   },
 
   /* PANEL */
   whitePanel: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
-    paddingTop: 28,
-    paddingHorizontal: 24,
+    backgroundColor: "#F8FAFC",
+    borderTopLeftRadius: 40,
+    borderTopRightRadius: 40,
+    marginTop: -20,
+    paddingHorizontal: 20,
+    paddingTop: 30,
   },
 
-  /* SEARCH */
+  /* SEARCH BOX */
+  searchContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#FFF",
+    borderRadius: 20,
+    paddingHorizontal: 16,
+    marginBottom: 24,
+    height: 56,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 10,
+    elevation: 2,
+  },
   searchInput: {
-    backgroundColor: "#F4F4F4",
-    borderRadius: 24,
-    paddingHorizontal: 20,
-    paddingVertical: 14,
-    fontFamily: "Poppins",
-    fontSize: 15,
-    letterSpacing: -0.3,
-    marginBottom: 22,
-    borderWidth: 2,
-    borderColor: "#c4c4c4",
+    flex: 1,
+    marginLeft: 10,
+    fontSize: 16,
+    color: "#1E293B",
+    fontWeight: "500",
   },
 
   /* LETTER CARD */
-  lessonCard: {
-    backgroundColor: "#fff",
-    borderRadius: 24,
-    padding: 20,
-    marginBottom: 14,
-    borderWidth: 2,
-    borderColor: "#c4c4c4",
-    elevation: 6,
+  categoryWrapper: {
+    marginBottom: 12,
   },
-
-  lessonTitle: {
-    fontFamily: "Poppins",
-    fontSize: 20,
+  letterCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#FFF",
+    borderRadius: 20,
+    padding: 12,
+    paddingRight: 20,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 5,
+    elevation: 2,
+  },
+  letterCardExpanded: {
+    borderBottomLeftRadius: 0,
+    borderBottomRightRadius: 0,
+    backgroundColor: "#F9FAFB",
+  },
+  letterCircle: {
+    width: 44,
+    height: 44,
+    borderRadius: 15,
+    backgroundColor: "#FF006E",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  letterText: {
+    color: "#FFF",
+    fontSize: 22,
+    fontWeight: "800",
+  },
+  letterInfo: {
+    flex: 1,
+    marginLeft: 15,
+    fontSize: 15,
     fontWeight: "600",
-    color: "#000",
-    letterSpacing: -0.8,
-    lineHeight: 24,
+    color: "#475569",
   },
 
-  lessonDesc: {
-    fontFamily: "Poppins",
-    fontSize: 14,
-    color: "#222",
-    letterSpacing: -0.3,
-    marginTop: 4,
+  /* WORD LIST */
+  wordListContainer: {
+    backgroundColor: "#FFF",
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
+    paddingBottom: 10,
+    paddingHorizontal: 10,
+    borderWidth: 1,
+    borderColor: "#F1F5F9",
+    borderTopWidth: 0,
   },
-
-  /* WORD CARD */
-  wordCard: {
-    backgroundColor: "#fff",
-    borderRadius: 18,
+  wordRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     paddingVertical: 14,
-    paddingHorizontal: 20,
-    marginBottom: 10,
-    marginLeft: 12,
-    borderWidth: 1.5,
-    borderColor: "#d0d0d0",
+    paddingHorizontal: 15,
+    borderBottomWidth: 1,
+    borderBottomColor: "#F1F5F9",
   },
-
   wordTitle: {
-    fontFamily: "Poppins",
     fontSize: 16,
     fontWeight: "600",
-    letterSpacing: -0.4,
-    color: "#000",
+    color: "#1E293B",
   },
 });

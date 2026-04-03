@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
 
   /* CARD BASE */
   card: {
-    fontFamily: "Poppins",
+    fontFamily: "Poppins-Medium",
     backgroundColor: "#fff",
     borderRadius: 24,
     padding: 20,
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
 
   bigIcon: {
     position: "absolute",
-    left: 90,
+    left: 100,
     top: 0,
     width: 260,
     height: 260,
@@ -255,28 +255,28 @@ const styles = StyleSheet.create({
 
   /* TEXT */
   cardTitle1: {
-    fontFamily: "Poppins",
+    fontFamily: "Poppins-Medium",
     position: "absolute",
     top: 30,
     left: 20,
-    fontSize: 18,
+    fontSize: 14,
     fontWeight: "600",
-    width: 150,
+    width: 170,
     lineHeight: 20,
     letterSpacing: -1,
     color: "#fff",
   },
 
   cardTitle: {
-    fontFamily: "Poppins",
-    fontSize: 20,
+    fontFamily: "Poppins-Medium",
+    fontSize: 15,
     fontWeight: "600",
     letterSpacing: -1,
   },
 
   cardTitle3: {
-    fontFamily: "Poppins",
-    fontSize: 18,
+    fontFamily: "Poppins-Medium",
+    fontSize: 13,
     fontWeight: "600",
     letterSpacing: -1,
   },

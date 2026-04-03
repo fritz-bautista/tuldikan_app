@@ -1,177 +1,341 @@
+import { Ionicons } from "@expo/vector-icons";
+import { Audio } from "expo-av";
+import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
-    Image,
-    ImageBackground,
-    Pressable,
-    StyleSheet,
-    Text,
-    View,
+  Alert,
+  Dimensions,
+  Image,
+  ImageBackground,
+  Platform,
+  Pressable,
+  SafeAreaView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 import { dictionaryImages } from "../../../constants/dictionaryImages";
 
-// Convert dictionaryImages to array of entries
-const DICTIONARY_ENTRIES = Object.entries(dictionaryImages).map(([key, image]) => ({
-  tuldik: key,
-  image,
-}));
+const SCREEN_WIDTH = Dimensions.get("window").width;
 
-export default function InfiniteChooseImageGame() {
-  const [currentWord, setCurrentWord] = useState("");
-  const [options, setOptions] = useState<{ tuldik: string; image: any }[]>([]);
+/* ===============================
+   ONLY WORDS WITHOUT NUMBERS
+   =============================== */
+const GAME3_KEYS = Object.keys(dictionaryImages).filter(
+  (key) => !/\d/.test(key)
+);
+
+/* ===============================
+   SHUFFLE HELPER
+   =============================== */
+function shuffleArray<T>(array: T[]) {
+  return [...array].sort(() => Math.random() - 0.5);
+}
+
+export default function ChooseImageGame() {
+  const router = useRouter();
+
+  const [answer, setAnswer] = useState("");
+  const [options, setOptions] = useState<{ image: any; word: string }[]>([]);
   const [message, setMessage] = useState("");
+  const [score, setScore] = useState(0);
+  const [buttonsDisabled, setButtonsDisabled] = useState(false);
+  const [selectedWord, setSelectedWord] = useState<string | null>(null);
+  const [questionCount, setQuestionCount] = useState(0);
+  const [gameFinished, setGameFinished] = useState(false);
 
-  const generateNextQuestion = () => {
-    if (DICTIONARY_ENTRIES.length < 2) {
-      console.warn("Not enough dictionary entries!");
+  const [muted, setMuted] = useState(false);
+  const [sound, setSound] = useState<Audio.Sound | null>(null);
+
+  const MAX_QUESTIONS = 15;
+
+  /* ===============================
+      GENERATE NEXT QUESTION
+      =============================== */
+  function generateNextQuestion() {
+    if (questionCount >= MAX_QUESTIONS) {
+      setGameFinished(true);
       return;
     }
 
-    // pick a random correct word
-    const correct = DICTIONARY_ENTRIES[Math.floor(Math.random() * DICTIONARY_ENTRIES.length)];
+    const correctWord =
+      GAME3_KEYS[Math.floor(Math.random() * GAME3_KEYS.length)];
 
-    // pick a random wrong word (make sure it's not the same as correct)
-    let wrong;
-    do {
-      wrong = DICTIONARY_ENTRIES[Math.floor(Math.random() * DICTIONARY_ENTRIES.length)];
-    } while (wrong.tuldik === correct.tuldik);
+    const baseWord = correctWord.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const similarWords = GAME3_KEYS.filter((w) => {
+      const wBase = w.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      return wBase === baseWord && w !== correctWord;
+    });
 
-    // randomize order
-    const randomizedOptions = Math.random() < 0.5 ? [correct, wrong] : [wrong, correct];
+    const wrongWord =
+      similarWords.length > 0
+        ? similarWords[0]
+        : GAME3_KEYS.find((w) => w !== correctWord)!;
 
-    setCurrentWord(correct.tuldik);
-    setOptions(randomizedOptions);
+    setAnswer(correctWord);
+    setOptions(
+      shuffleArray([
+        { image: dictionaryImages[correctWord], word: correctWord },
+        { image: dictionaryImages[wrongWord], word: wrongWord },
+      ])
+    );
+
     setMessage("");
+    setButtonsDisabled(false);
+    setSelectedWord(null);
+    setQuestionCount((prev) => prev + 1);
+  }
 
-    console.log("Question generated:", correct.tuldik, randomizedOptions);
-  };
-
+  /* ===============================
+      INITIAL LOAD & SOUND
+      =============================== */
   useEffect(() => {
     generateNextQuestion();
+    
+    let soundObj: Audio.Sound | null = null;
+    const loadSound = async () => {
+      try {
+        const { sound } = await Audio.Sound.createAsync(
+          require("../../../assets/music/background.mp3"),
+          { isLooping: true, volume: 0.5 }
+        );
+        soundObj = sound;
+        setSound(sound);
+        await sound.playAsync();
+      } catch (e) { console.log(e); }
+    };
+    loadSound();
+    return () => { if (soundObj) soundObj.unloadAsync(); };
   }, []);
 
-  const handleSelect = (selected: { tuldik: string; image: any }) => {
-    if (!selected) return;
-
-    if (selected.tuldik === currentWord) {
-      setMessage("✅ Tama!");
-    } else {
-      setMessage("❌ Mali!");
-    }
+  const toggleMute = async () => {
+    if (!sound) return;
+    await sound.setIsMutedAsync(!muted);
+    setMuted(!muted);
   };
 
-  return (
-    <ImageBackground
-      source={require("../../../assets/images/Background.png")}
-      style={styles.bg}
-    >
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>Alamin ang Larawan</Text>
-        <Text style={styles.headerSubtitle}>
-          Piliin ang larawan na tumutukoy sa salita
-        </Text>
-      </View>
+  const handleExit = () => {
+    if (!gameFinished) {
+      Alert.alert("Lumabas?", "Ititigil mo ba ang paglalaro?", [
+        { text: "Manatili", style: "cancel" },
+        { text: "Oo", style: "destructive", onPress: () => router.back() },
+      ]);
+    } else { router.back(); }
+  };
 
-      <View style={styles.whitePanel}>
-        <View style={styles.wordBox}>
-          <Text style={styles.wordText}>{currentWord}</Text>
-        </View>
+  /* ===============================
+      HANDLE SELECTION
+      =============================== */
+  function handleSelect(word: string) {
+    setButtonsDisabled(true);
+    setSelectedWord(word);
 
-        <View style={styles.imageRow}>
-          {options.map((opt, i) => (
-            <Pressable
-              key={i}
-              onPress={() => handleSelect(opt)}
-              style={styles.imageContainer}
-            >
-              <Image source={opt.image} style={styles.image} />
-            </Pressable>
-          ))}
-        </View>
+    if (word === answer) {
+      setMessage("Ang galing! Tama ka! ✅");
+      setScore((prev) => prev + 1);
+    } else {
+      setMessage(`Mali! Ang sagot ay ang kabilang larawan. ❌`);
+    }
+  }
 
-        {message !== "" && (
-          <Text
-            style={[
-              styles.message,
-              { color: message.includes("Tama") ? "green" : "red" },
-            ]}
-          >
-            {message}
+  /* ===============================
+      DONE SCREEN
+      =============================== */
+  if (gameFinished) {
+    return (
+      <ImageBackground source={require("../../../assets/images/Background.png")} style={styles.bg}>
+        <View style={styles.finishContainer}>
+          <Ionicons name="medal" size={100} color="#FFD700" />
+          <Text style={styles.finishTitle}>Tapos na!</Text>
+          <View style={styles.scoreCircle}>
+             <Text style={styles.finalScore}>{score}</Text>
+             <Text style={styles.scoreLabel}>/{MAX_QUESTIONS}</Text>
+          </View>
+          <Text style={styles.finishSub}>
+            {score >= MAX_QUESTIONS / 2 ? "Mahusay ang iyong ipinakita! 👏" : "Kaya mo pa 'yan! Subukan muli! 💪"}
           </Text>
-        )}
-
-        {message === "✅ Tama!" && (
-          <Pressable style={styles.button} onPress={generateNextQuestion}>
-            <Text style={styles.buttonText}>Sunod</Text>
+          <Pressable style={styles.mainButton} onPress={() => { setScore(0); setQuestionCount(0); setGameFinished(false); generateNextQuestion(); }}>
+            <Text style={styles.buttonText}>Ulitin ang Laro</Text>
           </Pressable>
-        )}
-      </View>
-    </ImageBackground>
+          <Pressable style={[styles.mainButton, { backgroundColor: "#334155", marginTop: 12 }]} onPress={() => router.replace("/home")}>
+            <Text style={styles.buttonText}>Balik sa Home</Text>
+          </Pressable>
+        </View>
+      </ImageBackground>
+    );
+  }
+
+  return (
+    <View style={{ flex: 1 }}>
+      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+      <ImageBackground source={require("../../../assets/images/Background.png")} style={styles.bg}>
+        <SafeAreaView style={styles.container}>
+          
+          {/* HEADER */}
+          <View style={styles.header}>
+            <View style={styles.headerLeft}>
+              <Pressable style={styles.iconBtn} onPress={handleExit}>
+                <Ionicons name="chevron-back" size={28} color="#fff" />
+              </Pressable>
+              <View style={styles.scoreBadge}>
+                <Text style={styles.scoreText}>{score} • {questionCount}/{MAX_QUESTIONS}</Text>
+              </View>
+            </View>
+            <Pressable style={styles.iconBtn} onPress={toggleMute}>
+              <Ionicons name={muted ? "volume-mute" : "volume-high"} size={22} color="#fff" />
+            </Pressable>
+          </View>
+
+          {/* MAIN GAME PANEL */}
+          <View style={styles.whitePanel}>
+            <Text style={styles.instruction}>Hanapin ang larawan ng:</Text>
+            <Text style={styles.wordToGuess}>{answer}</Text>
+
+            <View style={styles.imageGrid}>
+              {options.map((opt, i) => {
+                let borderCol = "#E2E8F0";
+                let bgCol = "#F8FAFC";
+
+                if (selectedWord) {
+                  if (opt.word === answer) { borderCol = "#22C55E"; bgCol = "#DCFCE7"; }
+                  else if (opt.word === selectedWord) { borderCol = "#EF4444"; bgCol = "#FEE2E2"; }
+                }
+
+                return (
+                  <Pressable
+                    key={i}
+                    style={[styles.imageCard, { borderColor: borderCol, backgroundColor: bgCol }]}
+                    onPress={() => handleSelect(opt.word)}
+                    disabled={buttonsDisabled}
+                  >
+                    <Image source={opt.image} style={styles.image} />
+                    {selectedWord && opt.word === answer && (
+                        <View style={styles.checkOverlay}>
+                            <Ionicons name="checkmark-circle" size={40} color="#22C55E" />
+                        </View>
+                    )}
+                  </Pressable>
+                );
+              })}
+            </View>
+
+            <View style={{ height: 40, justifyContent: 'center' }}>
+                {message !== "" && <Text style={[styles.message, { color: message.includes("Tama") ? "#166534" : "#991B1B" }]}>{message}</Text>}
+            </View>
+
+            {message !== "" && (
+              <Pressable style={styles.mainButton} onPress={generateNextQuestion}>
+                <Text style={styles.buttonText}>Susunod</Text>
+                <Ionicons name="arrow-forward" size={20} color="#fff" style={{ marginLeft: 8 }} />
+              </Pressable>
+            )}
+          </View>
+        </SafeAreaView>
+      </ImageBackground>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   bg: { flex: 1 },
-
+  container: {
+    flex: 1,
+    paddingTop: Platform.OS === "android" ? StatusBar.currentHeight : 0,
+  },
   header: {
-    paddingTop: 70,
-    paddingBottom: 24,
-    backgroundColor: "#ffbe0b",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 20,
+    paddingVertical: 15,
+  },
+  headerLeft: { flexDirection: "row", alignItems: "center", gap: 10 },
+  iconBtn: {
+    width: 42,
+    height: 42,
+    borderRadius: 12,
+    backgroundColor: "rgba(0,0,0,0.3)",
+    justifyContent: "center",
     alignItems: "center",
   },
-
-  headerTitle: { fontSize: 28, fontWeight: "700", color: "#fff" },
-
-  headerSubtitle: {
-    fontSize: 14,
-    color: "rgba(255,255,255,0.9)",
-    textAlign: "center",
-    paddingHorizontal: 16,
+  scoreBadge: {
+    backgroundColor: "rgba(0,0,0,0.5)",
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    borderRadius: 10,
   },
+  scoreText: { color: "#fff", fontWeight: "800", fontSize: 14 },
 
   whitePanel: {
     flex: 1,
     backgroundColor: "#fff",
+    borderTopLeftRadius: 35,
+    borderTopRightRadius: 35,
     padding: 24,
-    justifyContent: "center",
-  },
-
-  wordBox: {
     alignItems: "center",
-    marginBottom: 24,
-    padding: 16,
-    backgroundColor: "#ffeb99",
-    borderRadius: 16,
+    marginBottom: Platform.OS === "android" ? 10 : 0,
   },
-
-  wordText: { fontSize: 22, fontWeight: "700" },
-
-  imageRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 24,
+  instruction: { fontSize: 16, color: "#64748B", fontWeight: "600" },
+  wordToGuess: {
+    fontSize: 40,
+    fontWeight: "900",
+    color: "#1E293B",
+    marginVertical: 10,
+    textAlign: "center",
   },
-
-  imageContainer: {
-    width: "48%", // explicit container width
-    height: 160,  // explicit container height
+  imageGrid: {
+    flex: 1,
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 20,
   },
+  imageCard: {
+    width: "85%",
+    height: "40%",
+    borderWidth: 4,
+    borderRadius: 24,
+    padding: 10,
+    position: 'relative',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  image: { width: "90%", height: "90%", resizeMode: "contain" },
+  checkOverlay: {
+      position: 'absolute',
+      top: 10,
+      right: 10,
+  },
+  message: { textAlign: "center", fontSize: 16, fontWeight: "700" },
 
-  image: {
+  mainButton: {
+    backgroundColor: "#FFBE0B",
+    flexDirection: 'row',
     width: "100%",
-    height: "100%",
-    borderRadius: 16,
-    resizeMode: "contain",
-  },
-
-  message: { textAlign: "center", fontSize: 16, marginVertical: 12 },
-
-  button: {
-    backgroundColor: "#ffbe0b",
-    paddingVertical: 16,
-    borderRadius: 30,
+    paddingVertical: 18,
+    borderRadius: 20,
     alignItems: "center",
-    marginTop: 12,
+    justifyContent: 'center',
+    marginTop: "auto",
+    elevation: 4,
   },
+  buttonText: { fontSize: 18, fontWeight: "800", color: "#fff" },
 
-  buttonText: { fontSize: 18, fontWeight: "600", color: "#fff" },
+  finishContainer: { flex: 1, justifyContent: "center", alignItems: "center", padding: 24 },
+  finishTitle: { fontSize: 36, fontWeight: "900", color: "#fff", marginTop: 10 },
+  scoreCircle: {
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    borderWidth: 8,
+    borderColor: "#FFBE0B",
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    justifyContent: "center",
+    alignItems: "center",
+    marginVertical: 20,
+  },
+  finalScore: { fontSize: 50, fontWeight: "900", color: "#fff" },
+  scoreLabel: { fontSize: 18, color: "#FFBE0B", fontWeight: "700" },
+  finishSub: { fontSize: 18, color: "#fff", textAlign: "center", marginBottom: 30, fontWeight: "600" },
 });
